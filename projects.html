@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projects by Aykhan Alakbarov: logic gates, Hour of Code and an EV3 line-following robot.">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>Projects | Aykhan Alakbarov</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <span class="brand-name">Aykhan Alakbarov</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a class="nav-cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro container">
+      <p class="eyebrow hero-anim" style="--i: 0">Projects</p>
+      <h1 class="page-title hero-anim" style="--i: 1">
+        Hardware, teaching and robotics: <em>three team projects</em>.
+      </h1>
+      <p class="lead hero-anim" style="--i: 2">
+        Built with Team 63 for SITE 1101: Principles of Information Systems at ADA University.
+        Click a preview to play the video.
+      </p>
+    </section>
+
+    <!--
+      To add a project, copy one <article class="project-card"> block below and change:
+      the id, the YouTube video ID (href, data-video-id, thumbnail src), title, text and tags.
+    -->
+    <div class="container project-grid">
+      <!-- ===== Project 1 ===== -->
+      <article id="logic-gates" class="card project-card spotlight" aria-labelledby="p1-title" data-reveal>
+        <div class="project-media">
+          <!-- Click-to-play: js/main.js swaps the thumbnail for the YouTube player.
+               Without JavaScript the link opens the video on YouTube. -->
+          <a class="video-thumb" href="https://youtu.be/ESB4hRnfdks" data-video-id="ESB4hRnfdks"
+             target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/ESB4hRnfdks/hq2.jpg" alt=""
+                 width="480" height="360" loading="lazy">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Play video: Logic Gates from Transistors</span>
+          </a>
+        </div>
+        <div class="project-body">
+          <p class="project-cat">Hardware</p>
+          <h2 id="p1-title" class="project-title">Logic Gates from Transistors</h2>
+          <p class="project-desc">
+            Built NOT, AND and OR logic gates from scratch on a breadboard, using NPN transistors
+            as switches, push buttons as inputs and an LED as the output.
+          </p>
+          <ul class="tech-list" aria-label="Components">
+            <li>Breadboard</li>
+            <li>PN2222 transistors</li>
+            <li>Resistors &amp; LEDs</li>
+          </ul>
+          <a class="text-link project-link" href="https://youtu.be/ESB4hRnfdks" target="_blank" rel="noopener noreferrer">
+            Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===== Project 2 ===== -->
+      <article id="hour-of-code" class="card project-card spotlight" aria-labelledby="p2-title" data-reveal style="--d: 1">
+        <div class="project-media">
+          <a class="video-thumb" href="https://youtu.be/H65T4z4CTLE" data-video-id="H65T4z4CTLE"
+             target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/H65T4z4CTLE/hq1.jpg" alt=""
+                 width="480" height="360" loading="lazy">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Play video: Hour of Code</span>
+          </a>
+        </div>
+        <div class="project-body">
+          <p class="project-cat">Community</p>
+          <h2 id="p2-title" class="project-title">Hour of Code (Hour of AI)</h2>
+          <p class="project-desc">
+            Organised and ran an introductory coding session for a local community as part of
+            the global Hour of Code campaign.
+          </p>
+          <ul class="tech-list" aria-label="Tools">
+            <li>Microsoft MakeCode</li>
+          </ul>
+          <a class="text-link project-link" href="https://youtu.be/H65T4z4CTLE" target="_blank" rel="noopener noreferrer">
+            Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===== Project 3 ===== -->
+      <article id="robotics" class="card project-card spotlight" aria-labelledby="p3-title" data-reveal style="--d: 2">
+        <div class="project-media">
+          <a class="video-thumb" href="https://youtu.be/jecqkfXiu6M" data-video-id="jecqkfXiu6M"
+             target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/jecqkfXiu6M/hq2.jpg" alt=""
+                 width="480" height="360" loading="lazy">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Play video: Line-Following EV3 Robot</span>
+          </a>
+        </div>
+        <div class="project-body">
+          <p class="project-cat">Robotics</p>
+          <h2 id="p3-title" class="project-title">Line-Following EV3 Robot</h2>
+          <p class="project-desc">
+            Programmed a LEGO Mindstorms EV3 robot to detect and follow a predefined line on the
+            floor autonomously.
+          </p>
+          <ul class="tech-list" aria-label="Technologies">
+            <li>LEGO Mindstorms EV3</li>
+            <li>MakeCode</li>
+            <li>JavaScript</li>
+          </ul>
+          <a class="text-link project-link" href="https://youtu.be/jecqkfXiu6M" target="_blank" rel="noopener noreferrer">
+            Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title" class="contact-title">Have a question or an opportunity? <em>Get in touch.</em></h2>
+        <p class="contact-text">Email is the best way to reach me. I'm based in Baku, Azerbaijan.</p>
+        <div class="contact-actions">
+          <a class="email-link" href="mailto:ayxanlkbrov01@gmail.com">
+            ayxanlkbrov01@gmail.com <span class="email-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="ayxanlkbrov01@gmail.com">
+            Copy email
+          </button>
+          <a class="btn btn-ghost btn-sm btn-icon" data-github="profile" href="#" hidden
+             target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Aykhan Alakbarov. Built with HTML, CSS &amp; JavaScript.</p>
+      <div class="footer-links">
+        <a class="footer-link" data-github="repo" href="#" hidden target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>
+          <span>Source code</span>
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+        <a class="footer-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="icon-github" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </symbol>
+  </svg>
+</body>
+</html>
