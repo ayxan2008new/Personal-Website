@@ -170,17 +170,27 @@
 }
 
 .constellation line {
-  stroke: #ffd27a;
-  stroke-width: 2;
   stroke-linecap: round;
-  opacity: 0.85;
-  filter: drop-shadow(0 0 4px rgba(255, 196, 90, 0.7));
+}
+
+.constellation .link {
+  stroke: #c9b6ff;
+  stroke-width: 1.5;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 3px rgba(201, 182, 255, 0.9));
+}
+
+.constellation .aa-line {
+  stroke: #ffd27a;
+  stroke-width: 2.5;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 5px rgba(255, 196, 90, 0.8));
 }
 
 .constellation line.is-drawing {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: draw 0.5s var(--ease) forwards;
+  animation: draw 0.7s var(--ease) both;
 }
 
 @keyframes draw {
@@ -554,6 +564,31 @@
   margin: 0;
   font-size: 1.125rem;
   line-height: 1.55;
+  color: var(--text);
+}
+
+.star-card-links {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.star-card-links:empty {
+  display: none;
+}
+
+.star-card-links li {
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid #8f7cff;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.star-card-links b {
   color: var(--text);
 }
 

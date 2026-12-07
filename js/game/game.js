@@ -10,6 +10,7 @@ import { initSky, reduceMotion } from "./sky.js";
 import { createParticles, loadLogo } from "./particles.js";
 import { playTransform } from "./transforms.js";
 import { renderVisual } from "./visuals.js";
+import { createConnections } from "./connections.js";
 
 
 /* Star positions in % of the sky. The twelve points are the corners of two
@@ -38,12 +39,10 @@ const cardTitle = document.querySelector("[data-card-title]");
 const cardText = document.querySelector("[data-card-text]");
 const cardVisual = document.querySelector("[data-card-visual]");
 const cardLeft = document.querySelector("[data-card-left]");
+const cardLinks = document.querySelector("[data-card-links]");
 const finale = document.querySelector("[data-finale]");
 const lines = document.querySelector(".constellation");
 
-/* Lines of one letter A, as pairs of point indexes (0 to 5) */
-const A_EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 4]];
-const SVG_NS = "http://www.w3.org/2000/svg";
 const tallQuery = window.matchMedia("(max-width: 640px)");
 
 const found = new Set();
@@ -89,49 +88,30 @@ function place() {
     button.style.setProperty("--x", `${x}%`);
     button.style.setProperty("--y", `${y}%`);
   });
-  if (isComplete()) drawLines(false);
+  connections.redraw(found, pixelPoints());
 }
 
 function isComplete() {
   return found.size === skyStars.length;
 }
 
-/* Draw the "AA" constellation. The SVG uses the sky's pixel size so the
-   lines keep an even width, and pathLength="1" makes the draw-in easy. */
-function drawLines(animate) {
+/* Star centres in sky pixels, in data order */
+function pixelPoints() {
   const { width, height } = sky.getBoundingClientRect();
-  const points = currentPoints().map(([x, y]) => [(x / 100) * width, (y / 100) * height]);
-  lines.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  lines.replaceChildren();
-
-  [0, 6].forEach((offset, letter) => {
-    A_EDGES.forEach(([from, to], i) => {
-      const line = document.createElementNS(SVG_NS, "line");
-      const [x1, y1] = points[offset + from];
-      const [x2, y2] = points[offset + to];
-      line.setAttribute("x1", x1);
-      line.setAttribute("y1", y1);
-      line.setAttribute("x2", x2);
-      line.setAttribute("y2", y2);
-      line.setAttribute("pathLength", "1");
-      if (animate && !reduceMotion.matches) {
-        line.classList.add("is-drawing");
-        line.style.animationDelay = `${(letter * A_EDGES.length + i) * 0.12}s`;
-      }
-      lines.append(line);
-    });
-  });
+  return currentPoints().map(([x, y]) => ({ x: (x / 100) * width, y: (y / 100) * height }));
 }
+
+const connections = createConnections(lines, sky, (id) => pixelPoints()[skyStars.findIndex((s) => s.id === id)]);
 
 function showFinale(animate) {
   sky.classList.add("is-complete");
-  drawLines(animate);
+  connections.showAA(pixelPoints(), animate);
   finale.hidden = false;
 }
 
 function hideFinale() {
   sky.classList.remove("is-complete");
-  lines.replaceChildren();
+  connections.clear();
   finale.hidden = true;
 }
 
@@ -164,6 +144,15 @@ function showCard(content, origin) {
   cardTitle.textContent = star ? star.title : content.title;
   cardText.textContent = star ? star.text : content.text;
   cardLeft.textContent = content.left || "";
+  cardLinks.replaceChildren(
+    ...(content.links || []).map((link) => {
+      const li = document.createElement("li");
+      const title = (id) => skyStars.find((s) => s.id === id).title;
+      li.innerHTML = `<b>Connected:</b> ${title(link.from)} ↔ ${title(link.to)}. <span></span>`;
+      li.querySelector("span").textContent = link.why;
+      return li;
+    })
+  );
   const visual = star ? renderVisual(star) : null;
   cardVisual.replaceChildren(...(visual ? [visual.node] : []));
   cardVisual.hidden = !visual;
@@ -195,10 +184,11 @@ function discover(star) {
   const wasComplete = isComplete();
   found.add(star.id);
   update();
+  const links = connections.update(found);
 
   const left = skyStars.length - found.size;
-  const hint = left === 0 ? "" : ` ${left} more to find.`;
-  showCard({ star, left: hint.trim() }, lastOrigin);
+  const hint = left === 0 ? "" : `${left} more to find.`;
+  showCard({ star, left: hint, links }, lastOrigin);
 
   if (isComplete() && !wasComplete) showFinale(true);
 }
@@ -329,7 +319,7 @@ if (sky && list) {
   update();
   tallQuery.addEventListener("change", place);
   new ResizeObserver(() => {
-    if (isComplete()) drawLines(false);
+    connections.redraw(found, pixelPoints());
   }).observe(sky);
   resetBtn.addEventListener("click", reset);
   // Tapping the sky (not a star) while a reveal plays skips to the card
