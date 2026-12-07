@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Chapter 5: Build Aykhan
+   Chapter 2: Build Aykhan (the conclusion)
    Six picture questions, one per part of the story. Each right answer
    fills the empty silhouette a little more and pins that logo next to it.
    After the sixth, the silhouette turns into my photo with a shine.
@@ -8,7 +8,14 @@
 
 import { skyStars } from "../../data/resume-data.js";
 import { reduceMotion } from "../sky.js";
-import { wiggle, starsFor } from "./interact.js";
+
+/* Shake an element to say "not this one" (no losing, just a nudge) */
+function wiggle(el) {
+  el.classList.remove("is-wiggling");
+  void el.offsetWidth;
+  el.classList.add("is-wiggling");
+  el.addEventListener("animationend", () => el.classList.remove("is-wiggling"), { once: true });
+}
 
 /* answer: the star whose logo is right. Wrong options are plain pictures
    (emoji) or a logo that belongs to a different question. */
@@ -42,7 +49,6 @@ export function start(root, api) {
   const { showCard, setStatus, chapter } = api;
   const star = (id) => skyStars.find((s) => s.id === id);
   let index = 0;
-  let hints = 0;
   let stopped = false;
 
   root.innerHTML = `
@@ -75,7 +81,7 @@ export function start(root, api) {
 
   function ask() {
     const q = QUESTIONS[index];
-    setStatus(`Chapter 5 · Question ${index + 1} of ${QUESTIONS.length}`);
+    setStatus(`Chapter 2 · Question ${index + 1} of ${QUESTIONS.length}`);
     questionEl.textContent = q.ask;
     optionsEl.replaceChildren(
       ...q.options.map((option) => {
@@ -103,7 +109,6 @@ export function start(root, api) {
     const q = QUESTIONS[index];
     const right = star(q.answer);
     if (option.star !== q.answer) {
-      hints += 1;
       wiggle(button);
       api.sound?.("nudge");
       showCard({ icon: "💡", title: "Not quite", text: `Hint: ${right.short}.`, left: `Question ${index + 1} of ${QUESTIONS.length}.` });
@@ -131,7 +136,7 @@ export function start(root, api) {
   }
 
   function reveal() {
-    setStatus("Chapter 5 · This is Aykhan");
+    setStatus("Chapter 2 · This is Aykhan");
     questionEl.textContent = "This is me. Thanks for building me!";
     optionsEl.replaceChildren();
     board.classList.add("is-done");
@@ -153,7 +158,7 @@ export function start(root, api) {
       title: "Aykhan Alakbarov",
       text: "Lyceum graduate with the Gold Medal, two-time olympiad bronze medallist, C++ programmer, and now a Computer Science student at ADA University.",
     });
-    setTimeout(() => !stopped && api.finish(chapter.id, starsFor(hints)), 2400);
+    setTimeout(() => !stopped && api.finish(chapter.id), 2400);
   }
 
   showCard({

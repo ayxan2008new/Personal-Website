@@ -90,7 +90,7 @@ export const projectSkills = {
 };
 
 /* Aykhan's Sky (game.html): twelve stars, background only, no projects.
-   `short` is the same fact in a few words, for the Memory Orbit chips. */
+   `short` is the same fact in a few words, used for hints in Build Aykhan. */
 export const skyStars = [
   {
     id: "lyceum",
@@ -209,16 +209,15 @@ export const skyStars = [
   },
 ];
 
-/* Links between stars: drawn as constellation lines in the sky.
-   "pair" links are the four Chapter 2 (Connect the Dots) puzzles. */
+/* Links between stars: drawn as constellation lines in the sky. */
 export const skyLinks = [
   { from: "bronze-2024", to: "cpp", why: "Olympiad problems are solved in C++." },
-  { from: "bronze-2025", to: "cpp", why: "Olympiad problems are solved in C++.", pair: true },
+  { from: "bronze-2025", to: "cpp", why: "Olympiad problems are solved in C++." },
   { from: "cpp", to: "algorithms", why: "C++ is the language I write algorithms in." },
   { from: "bronze-2024", to: "ada", why: "Olympiad results were the basis for admission to ADA." },
-  { from: "bronze-2025", to: "ada", why: "Olympiad results were the basis for admission to ADA.", pair: true },
-  { from: "ada", to: "eapp", why: "EAPP is a programme at ADA University.", pair: true },
-  { from: "algorithms", to: "problem-solving", why: "An algorithm is a step-by-step way to solve a problem.", pair: true },
+  { from: "bronze-2025", to: "ada", why: "Olympiad results were the basis for admission to ADA." },
+  { from: "ada", to: "eapp", why: "EAPP is a programme at ADA University." },
+  { from: "algorithms", to: "problem-solving", why: "An algorithm is a step-by-step way to solve a problem." },
   { from: "lyceum", to: "gold-medal", why: "I graduated from the lyceum with the Gold Medal." },
   { from: "lyceum", to: "exam", why: "The school-leaving exam came at the end of the lyceum." },
   { from: "cpp", to: "languages", why: "C++ comes from C, and sits next to Java and Python." },

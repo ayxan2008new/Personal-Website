@@ -2,7 +2,7 @@
    Chapter 1: Light the Sky
    Twelve star buttons. Tapping one plays: star → particles → logo →
    transformation → fact card. Related stars join with lines, and when all
-   twelve are found the finale plays and the portal to the chapter map
+   twelve are found the finale plays and the portal to Build Aykhan
    opens. Stars are real buttons (Tab + Enter / Space).
    ========================================================================== */
 

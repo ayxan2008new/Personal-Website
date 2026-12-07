@@ -1,9 +1,9 @@
 /* ==========================================================================
-   rewards.js: badges, the Star Album and the secret 13th star
-   - A badge for each finished chapter, announced with a short toast.
+   rewards.js: badges, the Star Album and the closing links
+   - A badge for each of the two chapters, announced with a short toast.
    - The album has one card per star: grey until the star is lit, coloured
-     once it is lit, holographic once it is used again in chapters 2 to 5.
-   - When all five chapters are done, a 13th star appears on the map.
+     once it is lit, holographic once it comes back in Build Aykhan.
+   - THANKS_LINKS are the buttons on the closing thank-you card.
    Everything lives in memory: a reload starts from zero.
    ========================================================================== */
 
@@ -12,10 +12,7 @@ import { reduceMotion } from "./sky.js";
 
 export const BADGES = [
   { chapter: 1, icon: "🔭", name: "Stargazer", why: "Lit all 12 stars" },
-  { chapter: 2, icon: "🔗", name: "Connector", why: "Joined every pair" },
-  { chapter: 3, icon: "⏳", name: "Time Traveller", why: "Put every fact in its year" },
-  { chapter: 4, icon: "🧠", name: "Sharp Memory", why: "Matched all 12 logos" },
-  { chapter: 5, icon: "🎓", name: "Aykhan Expert", why: "Built Aykhan from his story" },
+  { chapter: 2, icon: "🎓", name: "Aykhan Expert", why: "Built Aykhan from his story" },
 ];
 
 export const THANKS_LINKS = [
@@ -54,17 +51,12 @@ export function createRewards() {
     found: (id) => found.add(id),
     use: (id) => found.has(id) && used.add(id),
     level,
-    allDone: () => badges.size === BADGES.length,
-
     /* Returns true when the badge is new */
     chapterDone(chapter) {
       const badge = BADGES.find((b) => b.chapter === chapter);
       if (!badge || badges.has(chapter)) return false;
       badges.add(chapter);
       toast(badge.icon, `Badge earned: ${badge.name}`, badge.why);
-      if (badges.size === BADGES.length) {
-        setTimeout(() => toast("🌠", "A secret star appeared", "Look for it on the chapter map."), 900);
-      }
       return true;
     },
 

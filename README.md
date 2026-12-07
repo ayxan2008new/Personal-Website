@@ -51,20 +51,16 @@ Every page shares the same header and navigation (Home, About, Projects, Contact
 
 ## Aykhan's Sky (the game)
 
-`game.html` is a short, calm game about my background: 12 facts from my resume, played in five chapters. There is no timer and no way to lose: a wrong move only wiggles and gives a hint. Nothing is saved, so every page load starts a new game, and **Skip to resume** goes straight to the About page.
+`game.html` is a short, calm game about my background: 12 facts from my resume, played in two chapters. There is no timer and no way to lose: a wrong answer only wiggles and gives a hint. Nothing is saved, so every page load starts a new game, and **Skip to resume** goes straight to the About page.
 
 | Chapter | What you do |
 |---------|-------------|
 | 1. Light the Sky | Tap the 12 stars. Each one bursts into particles that form a logo, the logo plays a short animation, and a card shows the fact with a small picture. Related stars are joined by lines; when all 12 are lit they spell **AA** after a timeline and a skill-map finale. |
-| 2. Connect the Dots | Join the four pairs of achievements that belong together. |
-| 3. Time Travel | Put the seven dated facts into 2024, 2025 or 2026. |
-| 4. Memory Orbit | Match orbiting logos with their facts, in two rounds of six. |
-| 5. Build Aykhan | Six picture questions fill a silhouette, which then turns into my photo. |
+| 2. Build Aykhan (the conclusion) | Six picture questions fill a silhouette, which then turns into my photo. The game ends with a thank-you and links to my resume, GitHub and LinkedIn. |
 
-- **Chapter map:** five planets with 1 to 3 stars each (more stars for fewer hints) and a "Galaxy explored" bar. Each planet opens when the previous one is finished.
-- **Rewards:** a badge for every chapter (Stargazer, Connector, Time Traveller, Sharp Memory, Aykhan Expert), a Star Album whose cards turn from grey to coloured to holographic, and a secret 13th star after all five chapters.
-- **Controls:** mouse, touch and keyboard everywhere. Every drag also works as tap-then-tap. Tapping the sky skips an animation.
-- **Accessibility:** a live status line and card read out every step, and every picture has a text equivalent. With `prefers-reduced-motion` there are no particles, parallax, trails or orbit.
+- **Rewards:** a badge for each chapter (Stargazer, Aykhan Expert) and a Star Album whose cards turn from grey to coloured to holographic.
+- **Controls:** mouse, touch and keyboard. Tapping the sky skips an animation.
+- **Accessibility:** a live status line and card read out every step, and every picture has a text equivalent. With `prefers-reduced-motion` there are no particles, parallax or trails.
 - **Sound:** optional chimes made with the Web Audio API, off by default.
 - **Performance:** one shared `requestAnimationFrame` loop that pauses when the tab is hidden, and never more than 1,500 particles.
 
@@ -78,15 +74,10 @@ js/game/
 ├── transforms.js    # the 12 logo animations
 ├── visuals.js       # the small picture on each fact card
 ├── connections.js   # constellation lines, AA, and the finale
-├── map.js           # chapter map
-├── rewards.js       # badges, Star Album, secret star
+├── rewards.js       # badges, Star Album, closing links
 └── chapters/
     ├── light-the-sky.js
-    ├── connect-the-dots.js
-    ├── time-travel.js
-    ├── memory-orbit.js
-    ├── build-aykhan.js
-    └── interact.js  # shared drag / tap-tap / keyboard pairing
+    └── build-aykhan.js
 ```
 
 ## Run locally

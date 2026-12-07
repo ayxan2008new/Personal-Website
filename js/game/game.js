@@ -1,7 +1,7 @@
 /* ==========================================================================
    game.js: "Aykhan's Sky" (game.html), the game shell
    Owns the shared pieces (sky, particles, fact card, skip handling), the
-   screens (chapter 1 sky, chapter map, chapters 2 to 5) and the progress
+   screens (chapter 1 sky, chapter 2 Build Aykhan, Star Album) and the progress
    of this visit. Nothing is saved: every page load starts a new game.
    No timers, no losing.
    ========================================================================== */
@@ -11,16 +11,16 @@ import { initSky, reduceMotion } from "./sky.js";
 import { createParticles } from "./particles.js";
 import { renderVisual } from "./visuals.js";
 import { createLightTheSky } from "./chapters/light-the-sky.js";
-import { CHAPTERS, renderMap, starString, galaxyExplored } from "./map.js";
 import { createRewards, THANKS_LINKS } from "./rewards.js";
 
-/* Chapters whose code exists; the map shows the rest as "Coming soon" */
-const READY = new Set([1, 2, 3, 4, 5]);
+/* The game has two chapters: Light the Sky (here, in the sky screen) and
+   Build Aykhan, the conclusion, which loads when chapter 1 is done. */
+const FINAL = { id: 2, name: "Build Aykhan", icon: "🧑‍🚀" };
 
 const sky = document.querySelector("[data-sky]");
 const statusEl = document.querySelector("[data-status]");
 const resetBtn = document.querySelector("[data-reset]");
-const mapBtn = document.querySelector("[data-open-map]");
+const skyBtn = document.querySelector("[data-open-sky]");
 const albumBtn = document.querySelector("[data-open-album]");
 const card = document.querySelector("[data-card]");
 const cardIcon = card?.querySelector("[data-card-icon]");
@@ -37,9 +37,9 @@ const tallQuery = window.matchMedia("(max-width: 640px)");
 
 /* Progress of this visit (not saved) */
 const state = {
-  stars: {},          // chapter id → best stars (1 to 3)
+  done: new Set(),    // finished chapter ids
   screen: "sky",
-  chapter: null,      // running chapter 2 to 5: { id, stop() }
+  chapter: null,      // the running Build Aykhan chapter: { stop() }
 };
 
 /* ----- Skippable animations ("runs") --------------------------------------- */
@@ -219,71 +219,30 @@ function showScreen(name) {
 
 function openSky() {
   showScreen("sky");
+  skyBtn.hidden = true;
   setCount(chapter1.found.size);
 }
 
-function openMap() {
-  showScreen("map");
-  mapBtn.hidden = true;
-  renderMap(screens.map, {
-    stars: state.stars,
-    ready: READY,
-    tall: tallQuery.matches,
-    onPlay: playChapter,
-    secret: rewards.allDone(),
-    onSecret: openThanks,
-  });
-  setStatus(`Chapter map · Galaxy explored: ${galaxyExplored(state.stars)}%`);
-  showCard({
-    icon: "🗺",
-    title: "Chapter map",
-    text: "Each planet is a short game that uses the 12 logos you collected. Finish a planet to open the next one; play it again to collect missing stars.",
-    actions: [{ label: "Back to the sky", onClick: openSky }],
-  });
-  screens.map.querySelector(".planet:not([aria-disabled])")?.focus({ preventScroll: true });
-}
-
-async function playChapter(id) {
-  if (id === 1) {
-    chapter1.reset();
-    openSky();
-    showCard({ icon: "✨", title: "Light the Sky", text: "The sky is dark again. Tap a star to light it up." });
-    chapter1.focusFirst();
-    return;
-  }
-  const info = CHAPTERS.find((c) => c.id === id);
+/* Chapter 2, the conclusion: Build Aykhan */
+async function playFinal() {
   showScreen("chapter");
-  mapBtn.hidden = false;
-  setStatus(`Chapter ${id} · ${info.name}`);
+  skyBtn.hidden = false;
+  setStatus(`Chapter 2 of 2 · ${FINAL.name}`);
   const token = (state.loading = {});
-  const module = await import(`./chapters/${info.module}.js`);
+  const module = await import("./chapters/build-aykhan.js");
   if (state.loading !== token || state.screen !== "chapter") return; // left before it loaded
-  state.chapter = module.start(screens.chapter, { ...api, chapter: info });
-}
-
-/* The secret 13th star: a thank-you and where to go next */
-function openThanks(origin) {
-  const box = origin?.getBoundingClientRect();
-  showCard(
-    { icon: "🌠", title: rewards.thanks.title, text: rewards.thanks.text, actions: THANKS_LINKS },
-    box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : null
-  );
-  if (box) {
-    const skyBox = sky.getBoundingClientRect();
-    particles.burst(box.left - skyBox.left + box.width / 2, box.top - skyBox.top + box.height / 2, 200);
-  }
+  state.chapter = module.start(screens.chapter, { ...api, chapter: FINAL });
 }
 
 function openAlbum() {
   showScreen("album");
-  mapBtn.hidden = !state.stars[1];
-  albumBtn.hidden = true;
+  skyBtn.hidden = false;
   const summary = rewards.renderAlbum(screens.album, {
     onOpen(star, cardEl) {
       const level = rewards.level(star.id);
       const box = cardEl.getBoundingClientRect();
       showCard(
-        { star, left: level === 2 ? "Holographic: lit and used again in a chapter." : "Lit. Use it in chapters 2 to 5 to make it holographic." },
+        { star, left: level === 2 ? "Holographic: lit, then used again in Build Aykhan." : "Lit. Cards used in Build Aykhan turn holographic." },
         { x: box.left + box.width / 2, y: box.top + box.height / 2 }
       );
     },
@@ -292,30 +251,27 @@ function openAlbum() {
   showCard({
     icon: "📖",
     title: "Star Album",
-    text: "One card for each star. A card gets its colour when you light the star, and turns holographic when you use it again in chapters 2 to 5.",
-    actions: [{ label: "Back to the sky", onClick: openSky }, ...(state.stars[1] ? [{ label: "Chapter map", onClick: openMap }] : [])],
+    text: "One card for each star. A card gets its colour when you light the star, and turns holographic when it comes back in Build Aykhan.",
+    actions: [{ label: "Back to the sky", onClick: openSky }],
   });
   screens.album.querySelector(".album-card:not([aria-disabled])")?.focus({ preventScroll: true });
 }
 
 /* Called by a chapter when it is finished */
-function finishChapter(id, stars) {
-  state.stars[id] = Math.max(state.stars[id] || 0, stars);
-  mapBtn.hidden = false;
-  const info = CHAPTERS.find((c) => c.id === id);
-  if (id !== 1) {
-    particles.burst(sky.clientWidth / 2, sky.clientHeight / 2);
+function finishChapter(id) {
+  state.done.add(id);
+  const badge = rewards.chapterDone(id);
+  if (id === FINAL.id) {
+    // The conclusion: thank-you and where to go next
+    particles.burst(sky.clientWidth / 2, sky.clientHeight * 0.4, 300);
     showCard({
-      icon: info.icon,
-      title: `Chapter ${id} complete`,
-      text: `${starString(stars)}  You learned: ${info.learn.toLowerCase()}.${stars < 3 ? " Play again with fewer hints to earn all 3 stars." : ""}`,
-      actions: [
-        { label: "Back to the map", onClick: openMap, primary: true },
-        { label: "Play again", onClick: () => playChapter(id) },
-      ],
+      icon: "🌠",
+      title: rewards.thanks.title,
+      text: rewards.thanks.text,
+      actions: [...THANKS_LINKS, { label: "Play again", onClick: playFinal }],
     });
   }
-  playSound(rewards.chapterDone(id) ? "badge" : "finish");
+  playSound(badge ? "badge" : "finish");
 }
 
 /* ----- Shared tools handed to every chapter ------------------------------------ */
@@ -331,7 +287,7 @@ const api = {
   wait,
   tallQuery,
   finish: finishChapter,
-  onComplete: () => finishChapter(1, 3),
+  onComplete: () => finishChapter(1),
   onFound: (star) => rewards.found(star.id),
   use: (id) => rewards.use(id),
   sound: playSound,
@@ -342,10 +298,9 @@ let chapter1 = null;
 
 function resetAll() {
   current?.skip();
-  state.stars = {};
+  state.done.clear();
   rewards.reset();
   chapter1.reset();
-  mapBtn.hidden = true;
   openSky();
   showCard({ icon: "✨", title: "Find the stars", text: "The sky is dark again. Each star you light up shows one fact here." });
   chapter1.focusFirst();
@@ -363,11 +318,10 @@ if (sky) {
   openSky();
 
   resetBtn.addEventListener("click", resetAll);
-  mapBtn.addEventListener("click", openMap);
+  skyBtn.addEventListener("click", openSky);
   albumBtn.addEventListener("click", openAlbum);
   soundBtn.addEventListener("click", toggleSound);
-  document.querySelectorAll("[data-portal]").forEach((button) => button.addEventListener("click", openMap));
-  tallQuery.addEventListener("change", () => state.screen === "map" && openMap());
+  document.querySelectorAll("[data-portal]").forEach((button) => button.addEventListener("click", playFinal));
   // Tapping the sky (not a button) while an animation plays skips it
   sky.addEventListener("click", (event) => {
     if (!event.target.closest("button")) current?.skip();
