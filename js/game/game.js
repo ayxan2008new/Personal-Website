@@ -7,6 +7,7 @@
 
 import { skyStars } from "../data/resume-data.js";
 import { initSky, reduceMotion } from "./sky.js";
+import { createParticles, loadLogo } from "./particles.js";
 
 
 /* Star positions in % of the sky. The twelve points are the corners of two
@@ -58,8 +59,15 @@ function renderStars() {
     button.className = "star";
     button.dataset.id = star.id;
     button.dataset.part = A_SHAPE[index % 6];
-    button.innerHTML = `<span class="star-core" aria-hidden="true"></span><span class="star-icon" aria-hidden="true">${star.icon}</span>`;
-    button.addEventListener("click", () => discover(star));
+    const hint = star.logo || star.logos[0];
+    button.innerHTML =
+      `<span class="star-core" aria-hidden="true"></span>` +
+      `<img class="star-hint" src="${hint}" alt="" width="40" height="40" aria-hidden="true">` +
+      `<span class="star-icon" aria-hidden="true">${star.icon}</span>`;
+    button.addEventListener("click", (event) => {
+      event.stopPropagation(); // a click on the sky itself skips a reveal
+      reveal(star, index);
+    });
     li.append(button);
     list.append(li);
     buttons.push(button);
@@ -160,6 +168,103 @@ function discover(star) {
   if (isComplete() && !wasComplete) showFinale(true);
 }
 
+/* ----- Reveal: star → particles → logo → card ------------------------------- */
+const stage = document.querySelector("[data-stage]");
+const particles = createParticles(document.querySelector(".fx-canvas"));
+let current = null; // the reveal that is playing, if any
+
+function stageGeometry(button) {
+  const skyRect = sky.getBoundingClientRect();
+  const r = button.getBoundingClientRect();
+  const size = Math.round(Math.min(150, skyRect.width * 0.3, skyRect.height * 0.36));
+  const from = { x: r.left + r.width / 2 - skyRect.left, y: r.top + r.height / 2 - skyRect.top };
+  const pad = size / 2 + 10;
+  const center = {
+    x: Math.min(skyRect.width - pad, Math.max(pad, from.x)),
+    y: Math.min(skyRect.height - pad, Math.max(pad, from.y)),
+  };
+  return { from, center, size };
+}
+
+function showStage(star, { center, size }) {
+  const sources = star.logos || [star.logo];
+  stage.style.setProperty("--cx", `${center.x}px`);
+  stage.style.setProperty("--cy", `${center.y}px`);
+  stage.style.setProperty("--size", `${size}px`);
+  stage.dataset.count = sources.length;
+  stage.replaceChildren(
+    ...sources.map((src) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "";
+      img.className = "stage-logo";
+      return img;
+    })
+  );
+  stage.hidden = false;
+  stage.classList.remove("is-leaving");
+  void stage.offsetWidth;
+  stage.classList.add("is-shown");
+}
+
+function hideStage() {
+  stage.classList.remove("is-shown");
+  stage.classList.add("is-leaving");
+}
+
+const wait = (ms, run) =>
+  new Promise((resolve) => {
+    const timer = setTimeout(resolve, ms);
+    run.onSkip.push(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
+
+async function reveal(star, index) {
+  current?.skip(); // finish any reveal that is still playing
+  const run = {
+    skipped: false,
+    onSkip: [],
+    skip() {
+      if (this.skipped) return;
+      this.skipped = true;
+      this.onSkip.forEach((fn) => fn());
+    },
+  };
+  current = run;
+  const geometry = stageGeometry(buttons[index]);
+  sky.classList.add("is-revealing");
+
+  if (!reduceMotion.matches) {
+    buttons[index].classList.add("is-bursting");
+    try {
+      const logo = await loadLogo(star);
+      if (!run.skipped) {
+        const morph = particles.morph(logo, geometry.from, geometry.center, geometry.size);
+        run.onSkip.push(() => particles.clear());
+        await Promise.race([morph.formed, new Promise((r) => run.onSkip.push(r))]);
+        if (!run.skipped) {
+          showStage(star, geometry);
+          morph.fade();
+          await wait(700, run);
+        }
+      }
+    } catch {
+      /* a logo failed to load: go straight to the card */
+    }
+    buttons[index].classList.remove("is-bursting");
+  } else {
+    showStage(star, geometry);
+    await wait(500, run);
+  }
+
+  hideStage();
+  sky.classList.remove("is-revealing");
+  if (current === run) current = null;
+  discover(star);
+}
+
 function reset() {
   found.clear();
   update();
@@ -185,4 +290,6 @@ if (sky && list) {
     if (isComplete()) drawLines(false);
   }).observe(sky);
   resetBtn.addEventListener("click", reset);
+  // Tapping the sky (not a star) while a reveal plays skips to the card
+  sky.addEventListener("click", () => current?.skip());
 }
