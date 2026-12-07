@@ -1355,6 +1355,146 @@
   }
 }
 
+/* Chapters 2 to 5 ------------------------------------------------------------ */
+.chapter {
+  position: absolute;
+  inset: 0;
+}
+
+.chapter-goal {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  opacity: 0.7;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.pair-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.pair-live {
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.pair-live.is-on {
+  opacity: 1;
+}
+
+.pair-link {
+  stroke: #ffd36e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(255, 211, 110, 0.8));
+}
+
+.pair-link.is-drawing {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pair-draw 0.6s ease forwards;
+}
+
+@keyframes pair-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pair-nodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair-nodes li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+}
+
+.pair-node {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  width: clamp(96px, 16vw, 150px);
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  background: rgba(20, 16, 60, 0.6);
+  color: var(--sky-text);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.pair-node img {
+  width: clamp(40px, 6vw, 60px);
+  height: auto;
+  pointer-events: none;
+}
+
+.pair-node:hover,
+.pair-node:focus-visible {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.pair-node:focus-visible {
+  outline: 2px solid #ffd36e;
+  outline-offset: 3px;
+}
+
+.pair-node.is-selected {
+  border-color: #b48cff;
+  box-shadow: 0 0 0 3px rgba(180, 140, 255, 0.5), 0 0 24px rgba(180, 140, 255, 0.6);
+}
+
+.pair-node.is-linked {
+  border-color: rgba(255, 211, 110, 0.7);
+  background: rgba(60, 44, 20, 0.6);
+}
+
+.pair-node.is-ghost {
+  position: relative;
+  z-index: 3;
+  cursor: grabbing;
+  opacity: 0.9;
+}
+
+.pair-node.is-wiggling {
+  animation: wiggle 0.4s ease;
+  border-color: #ff8a8a;
+}
+
+.chapter.is-dragging {
+  cursor: grabbing;
+}
+
+@media (max-width: 640px) {
+  .pair-node {
+    width: 130px;
+    font-size: 0.75rem;
+  }
+}
+
 /* Responsive ----------------------------------------------------------------- */
 @media (max-width: 900px) {
   .game-layout {
@@ -1374,13 +1514,16 @@
   .portal-ring,
   .planet.is-open .planet-orb,
   .planet.is-wiggling,
+  .pair-node.is-wiggling,
+  .pair-link.is-drawing,
   .viz-orbit-ring,
   .viz-orbit-chip span,
   .constellation line.is-drawing {
     animation: none;
   }
 
-  .constellation line.is-drawing {
+  .constellation line.is-drawing,
+  .pair-link.is-drawing {
     stroke-dashoffset: 0;
   }
 

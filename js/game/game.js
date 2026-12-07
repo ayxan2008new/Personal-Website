@@ -14,7 +14,7 @@ import { createLightTheSky } from "./chapters/light-the-sky.js";
 import { CHAPTERS, renderMap, starString, galaxyExplored } from "./map.js";
 
 /* Chapters whose code exists; the map shows the rest as "Coming soon" */
-const READY = new Set([1]);
+const READY = new Set([1, 2]);
 
 const sky = document.querySelector("[data-sky]");
 const statusEl = document.querySelector("[data-status]");
@@ -156,6 +156,8 @@ function showScreen(name) {
   current?.skip();
   state.chapter?.stop();
   state.chapter = null;
+  state.loading = null;
+  if (name !== "chapter") screens.chapter.replaceChildren();
   state.screen = name;
   Object.entries(screens).forEach(([key, screen]) => (screen.hidden = key !== name));
   sky.dataset.view = name;
@@ -197,7 +199,9 @@ async function playChapter(id) {
   showScreen("chapter");
   mapBtn.hidden = false;
   setStatus(`Chapter ${id} · ${info.name}`);
+  const token = (state.loading = {});
   const module = await import(`./chapters/${info.module}.js`);
+  if (state.loading !== token || state.screen !== "chapter") return; // left before it loaded
   state.chapter = module.start(screens.chapter, { ...api, chapter: info });
 }
 
