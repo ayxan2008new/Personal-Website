@@ -402,6 +402,47 @@
             </section>
 
             <section class="case-section">
+              <h3>A look at the code</h3>
+              <figure class="code-excerpt">
+                <figcaption>
+                  <span class="code-file">line-follower.js</span>
+                  <span class="code-label">Simplified excerpt</span>
+                </figcaption>
+<pre tabindex="0" aria-label="Simplified excerpt of the robot's JavaScript code"><code><span class="t-com">// 1. Calibration: read white, then black</span>
+brick.<span class="t-fn">showString</span>(<span class="t-str">"Sensor on WHITE"</span>, <span class="t-num">1</span>)
+brick.buttonEnter.<span class="t-fn">pauseUntil</span>(ButtonEvent.Pressed)
+<span class="t-key">let</span> white = sensors.color3.<span class="t-fn">light</span>(LightIntensityMode.Reflected)
+brick.<span class="t-fn">showString</span>(<span class="t-str">"Sensor on BLACK"</span>, <span class="t-num">1</span>)
+brick.buttonEnter.<span class="t-fn">pauseUntil</span>(ButtonEvent.Pressed)
+<span class="t-key">let</span> black = sensors.color3.<span class="t-fn">light</span>(LightIntensityMode.Reflected)
+<span class="t-key">let</span> threshold = (white + black) / <span class="t-num">2</span>
+
+<span class="t-com">// 2. Reading: -1 = black, 0 = edge, +1 = white</span>
+<span class="t-key">function</span> <span class="t-fn">readLine</span>() {
+    <span class="t-key">let</span> r = sensors.color3.<span class="t-fn">light</span>(LightIntensityMode.Reflected)
+    <span class="t-key">return</span> Math.<span class="t-fn">constrain</span>((r - threshold) / ((white - black) / <span class="t-num">2</span>), -<span class="t-num">1</span>, <span class="t-num">1</span>)
+}
+
+<span class="t-com">// 3. Following the line: PD control plus a cubic term</span>
+<span class="t-key">let</span> error = <span class="t-fn">readLine</span>()
+<span class="t-key">let</span> steer = gain * error + cornerGain * error * error * error
+          + kd * (error - lastError)
+lastError = error
+motors.largeBC.<span class="t-fn">steer</span>(steer, speed)
+
+<span class="t-com">// 4. Straight mode over the junction: hold the heading</span>
+<span class="t-key">let</span> drift = sensors.gyro2.<span class="t-fn">angle</span>() - heading
+<span class="t-key">let</span> fix = gyroGain * drift
+motors.largeBC.<span class="t-fn">steer</span>(-fix, speed)</code></pre>
+              </figure>
+              <p class="code-note">
+                This is a shortened version of our program, not the full file. The calibration lines are the ones
+                shown in our video. The rest is cut down to the core of each step: the route plan, the timers and the
+                safety checks are left out so the steps above are easier to follow.
+              </p>
+            </section>
+
+            <section class="case-section">
               <h3>Challenges</h3>
               <p>
                 Hardware faults delayed us twice, by about 20 minutes each time. Swapping the robot
