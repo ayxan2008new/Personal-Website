@@ -1645,6 +1645,141 @@
   }
 }
 
+/* Chapter 4: Memory Orbit */
+.mo-logos,
+.mo-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mo-logos li {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
+
+.mo-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 60px;
+  height: 60px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(140, 123, 255, 0.5), rgba(20, 16, 60, 0.85) 70%);
+  box-shadow: 0 0 18px rgba(140, 123, 255, 0.45);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mo-logo img {
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+
+.mo-logo img:not(:only-child) {
+  width: 22px;
+  height: 22px;
+}
+
+.mo-facts {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 0.5rem;
+}
+
+.chapter-orbit[data-layout="wide"] .mo-facts {
+  inset: 26% 24%;
+}
+
+.chapter-orbit[data-layout="tall"] .mo-facts {
+  inset: 50% 4% 4%;
+}
+
+.mo-facts li {
+  display: grid;
+}
+
+.mo-fact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(20, 16, 60, 0.75);
+  color: var(--sky-text);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mo-fact.is-matched {
+  border-color: rgba(255, 211, 110, 0.7);
+  background: rgba(60, 44, 20, 0.7);
+  cursor: default;
+}
+
+.mo-fact-logo {
+  display: inline-flex;
+  flex: none;
+}
+
+.mo-fact-logo img {
+  width: 24px;
+  height: 24px;
+}
+
+.mo-fact-logo img:not(:only-child) {
+  width: 16px;
+  height: 16px;
+}
+
+.mo-logo:focus-visible,
+.mo-fact:focus-visible {
+  outline: 2px solid #ffd36e;
+  outline-offset: 3px;
+}
+
+.mo-logo.is-selected,
+.mo-fact.is-selected {
+  border-color: #b48cff;
+  box-shadow: 0 0 0 3px rgba(180, 140, 255, 0.55), 0 0 24px rgba(180, 140, 255, 0.7);
+}
+
+.mo-logo.is-ghost,
+.mo-fact.is-ghost {
+  cursor: grabbing;
+}
+
+.mo-logo.is-wiggling,
+.mo-fact.is-wiggling {
+  animation: wiggle 0.4s ease;
+  border-color: #ff8a8a;
+}
+
+@media (max-width: 640px) {
+  .mo-fact {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.4rem;
+  }
+}
+
 /* Responsive ----------------------------------------------------------------- */
 @media (max-width: 900px) {
   .game-layout {
@@ -1665,6 +1800,8 @@
   .planet.is-open .planet-orb,
   .planet.is-wiggling,
   .pair-node.is-wiggling,
+  .mo-logo.is-wiggling,
+  .mo-fact.is-wiggling,
   .tt-item.is-wiggling,
   .tt-year.is-wiggling,
   .tt-year.is-glow,

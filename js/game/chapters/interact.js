@@ -148,6 +148,7 @@ export function createPairing({ root, isSource, isTarget, onPair, onSelect, ghos
       return selected;
     },
     clearSelection: () => select(null),
+    select,
     join(a, b, animate = true) {
       const line = document.createElementNS(svg.namespaceURI, "line");
       line.classList.add("pair-link");

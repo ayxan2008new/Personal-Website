@@ -89,7 +89,8 @@ export const projectSkills = {
   website: ["HTML", "CSS", "JavaScript", "Git & GitHub", "GitHub Pages"],
 };
 
-/* Aykhan's Sky (game.html): twelve stars, background only, no projects. */
+/* Aykhan's Sky (game.html): twelve stars, background only, no projects.
+   `short` is the same fact in a few words, for the Memory Orbit chips. */
 export const skyStars = [
   {
     id: "lyceum",
@@ -98,6 +99,7 @@ export const skyStars = [
     visual: { type: "orbit", chips: ["Physics", "Mathematics", "Informatics"], caption: "Ganja, graduated 2025" },
     icon: "🏫",
     title: "Ganja Lyceum",
+    short: "Graduated from a physics, maths and informatics lyceum",
     text: "I graduated in 2025 from the Ganja Lyceum of Physics, Mathematics and Informatics, a specialised school with an advanced curriculum in all three.",
   },
   {
@@ -107,6 +109,7 @@ export const skyStars = [
     visual: { type: "podium", medals: [2024], caption: "Republican Olympiad in Informatics, 2024" },
     icon: "🥉",
     title: "Bronze, 2024",
+    short: "My first olympiad bronze, 2024",
     text: "My first bronze medal at the Republican Olympiad in Informatics.",
   },
   {
@@ -116,6 +119,7 @@ export const skyStars = [
     visual: { type: "podium", medals: [2024, 2025], caption: "Republican Olympiad in Informatics, 2024 and 2025" },
     icon: "🥉",
     title: "Bronze, 2025",
+    short: "Olympiad bronze again, 2025",
     text: "A year later I won bronze at the Republican Olympiad in Informatics again.",
   },
   {
@@ -125,6 +129,7 @@ export const skyStars = [
     visual: { type: "medal", caption: "Gold Medal for Excellence in General Secondary Education (Qızıl nişan), 2025" },
     icon: "🏅",
     title: "Gold Medal, 2025",
+    short: "Gold Medal (Qızıl nişan) for finishing school",
     text: "The Gold Medal (Qızıl nişan) for excellence in general secondary education, awarded when I finished school.",
   },
   {
@@ -134,6 +139,7 @@ export const skyStars = [
     visual: { type: "ring", value: 283, max: 300, caption: "School-leaving examination (Grade XI), 2025" },
     icon: "🎓",
     title: "283 / 300",
+    short: "Grade XI exam score, 2025",
     text: "My score on the Grade XI school-leaving examination in 2025.",
   },
   {
@@ -143,6 +149,7 @@ export const skyStars = [
     visual: { type: "door", caption: "Admitted to Computer Science through Olympiad achievement, 2025", note: "Programme cut-off: 692 / 700" },
     icon: "🏛",
     title: "ADA through the Olympiad",
+    short: "Admitted to university through the olympiad",
     text: "I was admitted to ADA University in 2025 on the basis of my olympiad achievement. I now study for a BSc in Computer Science there.",
   },
   {
@@ -152,6 +159,7 @@ export const skyStars = [
     visual: { type: "orbit", chips: ["Writing", "Reading", "Speaking", "Presentation"], center: "assets/icons/book.svg", caption: "EAPP completed, 2026" },
     icon: "💬",
     title: "EAPP, 2026",
+    short: "English for Academic and Professional Purposes",
     text: "I completed ADA University's English for Academic and Professional Purposes programme: academic writing, reading, speaking and presentation.",
   },
   {
@@ -160,6 +168,7 @@ export const skyStars = [
     visual: { type: "editor", caption: "Main language for olympiad problems" },
     icon: "⚙️",
     title: "C++ and competitive programming",
+    short: "My main language; 561 problems on Codeforces",
     text: "C++ is my main language. I use it for olympiad problems and on Codeforces, where I have solved 561 problems.",
   },
   {
@@ -168,6 +177,7 @@ export const skyStars = [
     visual: { type: "chips", chips: ["C", "Java", "Python"], caption: "Other languages I know besides C++" },
     icon: "💻",
     title: "C, Java and Python",
+    short: "Other languages I know besides C++",
     text: "Other languages I know besides C++.",
   },
   {
@@ -176,6 +186,7 @@ export const skyStars = [
     visual: { type: "class", caption: "Classes and objects" },
     icon: "🧱",
     title: "Object-oriented programming",
+    short: "Classes and objects",
     text: "Classes, objects and the other ideas of OOP are part of what I know.",
   },
   {
@@ -184,6 +195,7 @@ export const skyStars = [
     visual: { type: "tree", caption: "The core of my olympiad preparation" },
     icon: "🌳",
     title: "Algorithms and data structures",
+    short: "The core of my olympiad preparation",
     text: "The core of my olympiad preparation.",
   },
   {
@@ -192,6 +204,7 @@ export const skyStars = [
     visual: { type: "bulb", caption: "Problem solving & analytical thinking" },
     icon: "🧩",
     title: "Problem solving and analytical thinking",
+    short: "Breaking a hard problem into small steps",
     text: "I enjoy solving logical problems. Olympiads taught me to break a hard problem into small steps and pick an approach that is fast enough.",
   },
 ];
