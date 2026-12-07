@@ -40,7 +40,13 @@ function initReveal() {
         if (!entry.isIntersecting) return;
         const el = entry.target;
         el.classList.add("is-visible");
-        el.addEventListener("transitionend", () => finish(el), { once: true });
+        // transitionend bubbles, so ignore transitions that end on child elements
+        const onEnd = (event) => {
+          if (event.target !== el) return;
+          el.removeEventListener("transitionend", onEnd);
+          finish(el);
+        };
+        el.addEventListener("transitionend", onEnd);
         observer.unobserve(el);
       });
     },
