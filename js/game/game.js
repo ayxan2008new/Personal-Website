@@ -8,6 +8,7 @@
 import { skyStars } from "../data/resume-data.js";
 import { initSky, reduceMotion } from "./sky.js";
 import { createParticles, loadLogo } from "./particles.js";
+import { playTransform } from "./transforms.js";
 
 
 /* Star positions in % of the sky. The twelve points are the corners of two
@@ -176,7 +177,7 @@ let current = null; // the reveal that is playing, if any
 function stageGeometry(button) {
   const skyRect = sky.getBoundingClientRect();
   const r = button.getBoundingClientRect();
-  const size = Math.round(Math.min(150, skyRect.width * 0.3, skyRect.height * 0.36));
+  const size = Math.round(Math.min(220, skyRect.width * 0.34, skyRect.height * 0.42));
   const from = { x: r.left + r.width / 2 - skyRect.left, y: r.top + r.height / 2 - skyRect.top };
   const pad = size / 2 + 10;
   const center = {
@@ -208,7 +209,7 @@ function showStage(star, { center, size }) {
 }
 
 function hideStage() {
-  stage.classList.remove("is-shown");
+  stage.classList.remove("is-shown", "is-transforming");
   stage.classList.add("is-leaving");
 }
 
@@ -247,7 +248,11 @@ async function reveal(star, index) {
         if (!run.skipped) {
           showStage(star, geometry);
           morph.fade();
-          await wait(700, run);
+          await wait(300, run);
+        }
+        if (!run.skipped) {
+          await playTransform(stage, star, run);
+          await wait(250, run);
         }
       }
     } catch {

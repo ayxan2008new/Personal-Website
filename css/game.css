@@ -273,6 +273,238 @@
   opacity: 0.55;
 }
 
+/* Transforms (js/game/transforms.js) --------------------------------------- */
+.reveal-stage.is-transforming {
+  --tf-gold: #ffd27a;
+  --tf-violet: #8f7cff;
+  font-family: var(--font-sans);
+  color: #fff;
+}
+
+.reveal-stage > * {
+  position: absolute;
+}
+
+.tf-item {
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 214, 140, 0.55));
+}
+
+.tf-chip {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(143, 124, 255, 0.85);
+  box-shadow: 0 0 14px rgba(143, 124, 255, 0.8);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tf-podium {
+  display: flex;
+  align-items: flex-end;
+  gap: 4%;
+}
+
+.tf-podium span {
+  flex: 1;
+  display: grid;
+  place-items: start center;
+  padding-top: 4%;
+  border-radius: 6px 6px 0 0;
+  background: rgba(143, 124, 255, 0.35);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.tf-podium span.is-lit {
+  background: linear-gradient(#f0b98a, #a8622e);
+  box-shadow: 0 0 18px rgba(240, 185, 138, 0.7);
+}
+
+.tf-shine {
+  border-radius: 50%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%) no-repeat;
+  background-size: 60% 100%;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.tf-confetti {
+  border-radius: 1px;
+  background: var(--tf-gold);
+}
+
+.tf-confetti:nth-child(3n) { background: #fff1c2; }
+.tf-confetti:nth-child(4n) { background: #f0a93b; }
+
+.tf-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.tf-ring circle {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.tf-ring-track { stroke: rgba(255, 255, 255, 0.15); }
+
+.tf-ring-fill {
+  stroke: var(--tf-gold);
+  stroke-dasharray: 300;
+}
+
+.tf-ring span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.tf-behind {
+  display: grid;
+  place-items: center;
+  padding: 4%;
+  border-radius: 6px;
+  background: radial-gradient(circle, rgba(255, 214, 140, 0.45), rgba(143, 124, 255, 0.25));
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tf-door-frame {
+  border: 3px solid var(--tf-violet);
+  border-radius: 4px;
+}
+
+.tf-door {
+  object-fit: fill;
+  transform-origin: left center;
+}
+
+.tf-word {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(143, 124, 255, 0.9);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tf-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 6% 6%;
+  border-radius: 8px;
+  background: #0f1226;
+  border: 1px solid rgba(143, 124, 255, 0.6);
+  box-shadow: 0 0 20px rgba(101, 154, 210, 0.45);
+  font-size: 0.72rem;
+  text-align: left;
+}
+
+.tf-editor-bar {
+  display: flex;
+  gap: 4px;
+  padding: 6px 0 4px;
+}
+
+.tf-editor-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.tf-editor code {
+  font-family: var(--font-mono);
+  color: #cfe3ff;
+  white-space: pre;
+  background: none;
+  padding: 0;
+}
+
+.tf-accepted {
+  margin-top: auto;
+  color: #7fd6a4;
+  font-family: var(--font-mono);
+}
+
+.tf-block {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--tf-violet);
+  background: rgba(15, 18, 38, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.tf-class-name {
+  border-radius: 6px 6px 0 0;
+  background: var(--tf-violet);
+  font-weight: 700;
+}
+
+.tf-object {
+  display: grid;
+  place-items: center;
+  color: var(--tf-gold);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.tf-tree svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tf-edge {
+  stroke: rgba(201, 182, 255, 0.5);
+  stroke-width: 2.5;
+}
+
+.tf-edge.on-path {
+  stroke: var(--tf-gold);
+  stroke-width: 3.5;
+  stroke-dasharray: 1;
+}
+
+.tf-tree circle {
+  fill: #3b2f7a;
+  stroke: #c9b6ff;
+  stroke-width: 2;
+}
+
+.tf-slot,
+.tf-piece {
+  border-radius: 8px;
+}
+
+.tf-slot {
+  border: 3px dashed rgba(201, 182, 255, 0.7);
+}
+
+.tf-piece {
+  background: linear-gradient(135deg, #c9b6ff, #7b5cff);
+  box-shadow: 0 0 14px rgba(143, 124, 255, 0.7);
+}
+
+.tf-bulb {
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
 /* Fact card ------------------------------------------------------------------ */
 .star-card {
   padding: var(--space-5);

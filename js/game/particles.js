@@ -9,9 +9,9 @@
 import { onFrame, fitCanvas } from "./sky.js";
 
 const MAX_PARTICLES = 700; // per reveal; the whole game stays under ~1,500
-const BURST = 0.38;        // seconds the burst lasts
-const MORPH = 0.95;        // seconds to fly into the logo
-const HOLD = 0.35;         // seconds the formed logo glows before it is done
+const BURST = 0.3;         // seconds the burst lasts
+const MORPH = 0.8;         // seconds to fly into the logo
+const HOLD = 0.15;         // seconds the formed logo glows before it is done
 
 const logoCache = new Map();
 
