@@ -303,6 +303,31 @@
   color: var(--muted);
 }
 
+/* Chip list (skills) ---------------------------------------------------- */
+.chip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip-list li {
+  font-size: var(--text-sm);
+  padding: 0.3rem 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+/* "Learning now" reads as in progress: dashed, quieter */
+.chip-list-learning li {
+  background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+}
+
 /* Tabs (WAI-ARIA tabs pattern, see js/components/tabs.js) -------------- */
 .card-head {
   display: flex;

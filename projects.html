@@ -71,146 +71,332 @@
         Hardware, teaching and robotics: <em>three team projects</em>.
       </h1>
       <p class="lead hero-anim" style="--i: 2">
-        Built with Team 63 for SITE 1101: Principles of Information Systems at ADA University.
-        Click a preview to play the video.
+        Built for SITE 1101 at ADA University as Team 63: Oruj Heydarov (team leader), Nadir
+        Babazade, Ahmad Abubakirov and me. We split every project 25% each, and each case study
+        below says exactly which part was mine.
       </p>
     </section>
 
-    <!--
-      To add a project, copy one <article class="project-card"> block below and change:
-      the id, the YouTube video ID (href, data-video-id, thumbnail src), title, text and tags.
-    -->
-    <div class="container project-grid">
-      <!-- ===== Project 1 ===== -->
-      <article id="logic-gates" class="card project-card spotlight" aria-labelledby="p1-title" data-reveal>
-        <div class="project-media">
-          <!-- Click-to-play: js/main.js swaps the thumbnail for the YouTube player.
-               Without JavaScript the link opens the video on YouTube. -->
-          <a class="video-thumb" href="https://youtu.be/ESB4hRnfdks" data-video-id="ESB4hRnfdks"
-             target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/projects/logic-gates/breadboard-640.jpg" alt="Hands pressing push buttons on a breadboard with transistor logic gates"
-                 width="640" height="360" loading="lazy">
-            <span class="play-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Play video: Logic Gates from Transistors</span>
-          </a>
-        </div>
-        <div class="project-body">
-          <p class="project-cat">Hardware</p>
-          <h2 id="p1-title" class="project-title">Logic Gates from Transistors</h2>
-          <p class="project-desc">
-            Built NOT, AND and OR logic gates from scratch on a breadboard, using NPN transistors
-            as switches, push buttons as inputs and an LED as the output.
+    <div class="container case-list">
+      <!-- ===== Project 1: Hardware ===== -->
+      <article id="logic-gates" class="case" data-category="hardware" aria-labelledby="logic-gates-title">
+        <header class="case-head" data-reveal>
+          <p class="case-meta">
+            <span class="case-cat">Hardware</span>
+            <span>Project 1</span>
+            <time datetime="2026-10-16">October 2026</time>
           </p>
-          <ul class="tech-list" aria-label="Components">
-            <li>Breadboard</li>
-            <li>PN2222 transistors</li>
-            <li>Resistors &amp; LEDs</li>
-          </ul>
-          <ul class="gallery" aria-label="Photos">
-            <li>
-              <a class="gallery-item" href="assets/images/projects/logic-gates/breadboard-1280.jpg" data-caption="Testing a gate on the breadboard: push buttons are the inputs, the LED is the output">
-                <img src="assets/images/projects/logic-gates/breadboard-640.jpg" alt="Testing a gate on the breadboard: push buttons are the inputs, the LED is the output" width="640" height="360" loading="lazy">
-              </a>
-            </li>
-            <li>
-              <a class="gallery-item" href="assets/images/projects/logic-gates/lab-demo-1280.jpg" data-caption="Showing a finished circuit to a group in the ADA University Makerspace">
-                <img src="assets/images/projects/logic-gates/lab-demo-640.jpg" alt="Showing a finished circuit to a group in the ADA University Makerspace" width="640" height="360" loading="lazy">
-              </a>
-            </li>
-            <li>
-              <a class="gallery-item" href="assets/images/projects/logic-gates/team-1280.jpg" data-caption="Team 63 members in the Makerspace">
-                <img src="assets/images/projects/logic-gates/team-640.jpg" alt="Team 63 members in the Makerspace" width="640" height="360" loading="lazy">
-              </a>
-            </li>
-          </ul>
-          <a class="text-link project-link" href="https://youtu.be/ESB4hRnfdks" target="_blank" rel="noopener noreferrer">
-            Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span>
-          </a>
+          <h2 id="logic-gates-title" class="case-title">Logic Gates from Transistors</h2>
+          <p class="case-summary">NOT, AND, OR and XOR gates built from transistors on a breadboard, over three lab sessions.</p>
+        </header>
+
+        <div class="case-grid">
+          <div class="case-main">
+          <div class="case-video">
+            <a class="video-thumb" href="https://youtu.be/ESB4hRnfdks" data-video-id="ESB4hRnfdks" data-title="Logic Gates from Transistors"
+               target="_blank" rel="noopener noreferrer">
+              <img src="assets/images/projects/logic-gates/breadboard-1280.jpg"
+                   srcset="assets/images/projects/logic-gates/breadboard-640.jpg 640w, assets/images/projects/logic-gates/breadboard-1280.jpg 1280w"
+                   sizes="(max-width: 900px) 100vw, 720px"
+                   alt="Pressing the push buttons on our transistor gate circuit" width="1280" height="720" loading="lazy">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Play video: Logic Gates from Transistors</span>
+            </a>
+            <p class="video-links">
+              <a href="https://youtu.be/ESB4hRnfdks" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+              <a href="https://vimeo.com/1236757964" target="_blank" rel="noopener noreferrer">Backup on Vimeo <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+            </p>
+          </div>
+
+            <section class="role-box" aria-label="My role">
+              <h3>My role</h3>
+              <p>I assembled and tested the NOT and OR gates and helped my teammates assemble the XOR and AND gates. I was also the host of our video: I introduced the team and the project, and gave the step-by-step explanations of the NOT, AND and OR gates.</p>
+            </section>
+
+            <section class="case-section">
+              <h3>What we built</h3>
+              <p>
+                Over three one-hour lab sessions in the ADA University Makerspace, we built NOT, AND,
+                OR and XOR gates on a solderless breadboard. The gates use PN2222 NPN transistors as
+                switches, push buttons as inputs and an LED as the output. We always wired a circuit
+                with the power disconnected, then tested it with a 5V power supply module before recording.
+              </p>
+            </section>
+
+            <section class="case-section">
+              <h3>How it works</h3>
+              <p>
+                A transistor acts as a switch: a small current into its base lets a larger current flow
+                through it. Each gate is a different way of arranging these switches.
+              </p>
+              <ul class="plain-list">
+                <li><strong>NOT:</strong> pressing the button turns the transistor on and pulls the LED side of the circuit to ground, so the LED goes out.</li>
+                <li><strong>AND:</strong> the two input transistors sit in series, so the signal gets through only when both buttons are pressed.</li>
+                <li><strong>OR:</strong> the two input transistors sit in parallel, so one pressed button is enough.</li>
+                <li><strong>XOR:</strong> the LED lights when exactly one button is pressed. We built it together with Team 15, combining our components and power rails across two breadboards.</li>
+              </ul>
+            </section>
+
+          </div>
+
+          <aside class="case-aside" aria-label="Project details">
+            <section class="aside-block">
+              <h3>Team &amp; roles</h3>
+              <ul class="team-list">
+                <li>
+                  <span class="team-name">Oruj Heydarov</span>
+                  <span class="team-role">Team leader. Booked the lab slots, explained XOR in the video, edited the video and submitted the project.</span>
+                </li>
+                <li>
+                  <span class="team-name">Nadir Babazade</span>
+                  <span class="team-role">Led the AND gate wiring and filmed.</span>
+                </li>
+                <li>
+                  <span class="team-name">Ahmad Abubakirov</span>
+                  <span class="team-role">Researched the XOR schematic and built the XOR gate.</span>
+                </li>
+                <li class="is-me">
+                  <span class="team-name">Aykhan Alakbarov <span class="me-tag">me</span></span>
+                  <span class="team-role">Built and tested the NOT and OR gates, helped with XOR and AND, hosted the video.</span>
+                </li>
+              </ul>
+            </section>
+            <section class="aside-block">
+              <h3>Tools</h3>
+              <ul class="tech-list"><li>Solderless breadboard</li><li>PN2222 NPN transistors</li><li>330 Ω and 2 kΩ resistors</li><li>Push buttons</li><li>LEDs</li><li>5V power supply module</li></ul>
+            </section>
+            <section class="aside-block">
+              <h3>Skills used</h3>
+              <ul class="chip-list" data-render="project-skills" data-project="logic-gates"></ul>
+            </section>
+            <section class="aside-block">
+              <h3>Photos</h3>
+              <ul class="gallery" aria-label="Photos">
+                <li>
+                  <a class="gallery-item" href="assets/images/projects/logic-gates/breadboard-1280.jpg" data-caption="Testing a gate on the breadboard: push buttons are the inputs, the LED is the output">
+                    <img src="assets/images/projects/logic-gates/breadboard-640.jpg" alt="Testing a gate on the breadboard: push buttons are the inputs, the LED is the output" width="640" height="360" loading="lazy">
+                  </a>
+                </li>
+                <li>
+                  <a class="gallery-item" href="assets/images/projects/logic-gates/lab-demo-1280.jpg" data-caption="Showing a finished circuit to a group in the ADA University Makerspace">
+                    <img src="assets/images/projects/logic-gates/lab-demo-640.jpg" alt="Showing a finished circuit to a group in the ADA University Makerspace" width="640" height="360" loading="lazy">
+                  </a>
+                </li>
+                <li>
+                  <a class="gallery-item" href="assets/images/projects/logic-gates/team-1280.jpg" data-caption="Team 63 members in the Makerspace">
+                    <img src="assets/images/projects/logic-gates/team-640.jpg" alt="Team 63 members in the Makerspace" width="640" height="360" loading="lazy">
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </aside>
         </div>
       </article>
 
-      <!-- ===== Project 2 ===== -->
-      <article id="hour-of-code" class="card project-card spotlight" aria-labelledby="p2-title" data-reveal style="--d: 1">
-        <div class="project-media">
-          <a class="video-thumb" href="https://youtu.be/H65T4z4CTLE" data-video-id="H65T4z4CTLE"
-             target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/projects/hour-of-code/team-640.jpg" alt="Team 63 members outside the school on the day of the Hour of AI visit"
-                 width="640" height="360" loading="lazy">
-            <span class="play-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Play video: Hour of Code</span>
-          </a>
-        </div>
-        <div class="project-body">
-          <p class="project-cat">Community</p>
-          <h2 id="p2-title" class="project-title">Hour of Code (Hour of AI)</h2>
-          <p class="project-desc">
-            Organised and ran an introductory coding session for a local community as part of
-            the global Hour of Code campaign.
+      <!-- ===== Project 2: Community ===== -->
+      <article id="hour-of-code" class="case" data-category="community" aria-labelledby="hour-of-code-title">
+        <header class="case-head" data-reveal>
+          <p class="case-meta">
+            <span class="case-cat">Community</span>
+            <span>Project 2</span>
+            <time datetime="2026-11-27">27 November 2026</time>
           </p>
-          <ul class="tech-list" aria-label="Tools">
-            <li>Microsoft MakeCode</li>
-          </ul>
-          <ul class="gallery" aria-label="Photos">
-            <li>
-              <a class="gallery-item" href="assets/images/projects/hour-of-code/team-1280.jpg" data-caption="Team 63 on the day of the Hour of AI visit">
-                <img src="assets/images/projects/hour-of-code/team-640.jpg" alt="Team 63 on the day of the Hour of AI visit" width="640" height="360" loading="lazy">
-              </a>
-            </li>
-            <li>
-              <a class="gallery-item" href="assets/images/projects/hour-of-code/classroom-1280.jpg" data-caption="Inside the school during the Hour of AI visit">
-                <img src="assets/images/projects/hour-of-code/classroom-640.jpg" alt="Inside the school during the Hour of AI visit" width="640" height="360" loading="lazy">
-              </a>
-            </li>
-          </ul>
-          <a class="text-link project-link" href="https://youtu.be/H65T4z4CTLE" target="_blank" rel="noopener noreferrer">
-            Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span>
-          </a>
+          <h2 id="hour-of-code-title" class="case-title">Hour of AI at Lachin District School No. 7</h2>
+          <p class="case-summary">A coding session for 22 students at Lachin District Secondary General Education School No. 7 in Baku.</p>
+        </header>
+
+        <div class="case-grid">
+          <div class="case-main">
+          <div class="case-video">
+            <a class="video-thumb" href="https://youtu.be/H65T4z4CTLE" data-video-id="H65T4z4CTLE" data-title="Hour of AI"
+               target="_blank" rel="noopener noreferrer">
+              <img src="assets/images/projects/hour-of-code/team-1280.jpg"
+                   srcset="assets/images/projects/hour-of-code/team-640.jpg 640w, assets/images/projects/hour-of-code/team-1280.jpg 1280w"
+                   sizes="(max-width: 900px) 100vw, 720px"
+                   alt="Team 63 on the day of the Hour of AI visit" width="1280" height="720" loading="lazy">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Play video: Hour of AI</span>
+            </a>
+            <p class="video-links">
+              <a href="https://youtu.be/H65T4z4CTLE" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+              <a href="https://vimeo.com/1252657391" target="_blank" rel="noopener noreferrer">Backup on Vimeo <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+            </p>
+          </div>
+
+            <section class="role-box" aria-label="My role">
+              <h3>My role</h3>
+              <p>I recorded our video and did the voice-over. During the visit, I answered the students' questions about studying at ADA University.</p>
+            </section>
+
+            <section class="case-section">
+              <h3>What we did</h3>
+              <p>
+                We visited Lachin District Secondary General Education School No. 7 in the Umid
+                settlement (Garadagh district, Baku), where 22 students took part. We introduced ADA
+                University, then taught coding with the Hour of AI activity “Bug Arena”. At the end,
+                the students received certificates.
+              </p>
+            </section>
+
+          </div>
+
+          <aside class="case-aside" aria-label="Project details">
+            <section class="aside-block">
+              <h3>Team &amp; roles</h3>
+              <ul class="team-list">
+                <li>
+                  <span class="team-name">Oruj Heydarov</span>
+                  <span class="team-role">Team leader. Introduced the university, taught Bug Arena, edited the video and registered us for Hour of AI.</span>
+                </li>
+                <li>
+                  <span class="team-name">Nadir Babazade</span>
+                  <span class="team-role">Coordinated with the school, organised the visit, answered questions, taught and printed certificates.</span>
+                </li>
+                <li>
+                  <span class="team-name">Ahmad Abubakirov</span>
+                  <span class="team-role">Introduced the university, printed certificates and taught.</span>
+                </li>
+                <li class="is-me">
+                  <span class="team-name">Aykhan Alakbarov <span class="me-tag">me</span></span>
+                  <span class="team-role">Recorded the video, did the voice-over and answered students' questions about the university.</span>
+                </li>
+              </ul>
+            </section>
+            <section class="aside-block">
+              <h3>Tools</h3>
+              <ul class="tech-list"><li>Hour of AI: “Bug Arena”</li><li>Printed certificates</li><li>Camera and voice-over</li></ul>
+            </section>
+            <section class="aside-block">
+              <h3>Skills used</h3>
+              <ul class="chip-list" data-render="project-skills" data-project="hour-of-code"></ul>
+            </section>
+            <section class="aside-block">
+              <h3>Photos</h3>
+              <ul class="gallery" aria-label="Photos">
+                <li>
+                  <a class="gallery-item" href="assets/images/projects/hour-of-code/team-1280.jpg" data-caption="Team 63 on the day of the Hour of AI visit">
+                    <img src="assets/images/projects/hour-of-code/team-640.jpg" alt="Team 63 on the day of the Hour of AI visit" width="640" height="360" loading="lazy">
+                  </a>
+                </li>
+                <li>
+                  <a class="gallery-item" href="assets/images/projects/hour-of-code/classroom-1280.jpg" data-caption="Inside the school during the Hour of AI visit">
+                    <img src="assets/images/projects/hour-of-code/classroom-640.jpg" alt="Inside the school during the Hour of AI visit" width="640" height="360" loading="lazy">
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </aside>
         </div>
       </article>
 
-      <!-- ===== Project 3 ===== -->
-      <article id="robotics" class="card project-card spotlight" aria-labelledby="p3-title" data-reveal style="--d: 2">
-        <div class="project-media">
-          <a class="video-thumb" href="https://youtu.be/jecqkfXiu6M" data-video-id="jecqkfXiu6M"
-             target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/projects/robotics/track-640.jpg" alt="Placing the LEGO EV3 robot on the black-tape line-following path"
-                 width="640" height="360" loading="lazy">
-            <span class="play-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Play video: Line-Following EV3 Robot</span>
-          </a>
-        </div>
-        <div class="project-body">
-          <p class="project-cat">Robotics</p>
-          <h2 id="p3-title" class="project-title">Line-Following EV3 Robot</h2>
-          <p class="project-desc">
-            Programmed a LEGO Mindstorms EV3 robot to detect and follow a predefined line on the
-            floor autonomously.
+      <!-- ===== Project 3: Robotics ===== -->
+      <article id="robotics" class="case" data-category="robotics" aria-labelledby="robotics-title">
+        <header class="case-head" data-reveal>
+          <p class="case-meta">
+            <span class="case-cat">Robotics</span>
+            <span>Project 3</span>
+            <time datetime="2026-11-28">November 2026</time>
           </p>
-          <ul class="tech-list" aria-label="Technologies">
-            <li>LEGO Mindstorms EV3</li>
-            <li>MakeCode</li>
-            <li>JavaScript</li>
-          </ul>
-          <ul class="gallery" aria-label="Photos">
-            <li>
-              <a class="gallery-item" href="assets/images/projects/robotics/track-1280.jpg" data-caption="Placing the EV3 robot on the line-following test path">
-                <img src="assets/images/projects/robotics/track-640.jpg" alt="Placing the EV3 robot on the line-following test path" width="640" height="360" loading="lazy">
-              </a>
-            </li>
-            <li>
-              <a class="gallery-item" href="assets/images/projects/robotics/code-1280.jpg" data-caption="Our line-following code in the MakeCode JavaScript editor">
-                <img src="assets/images/projects/robotics/code-640.jpg" alt="Our line-following code in the MakeCode JavaScript editor" width="640" height="360" loading="lazy">
-              </a>
-            </li>
-            <li>
-              <a class="gallery-item" href="assets/images/projects/robotics/team-1280.jpg" data-caption="Teammates working in the lab, from the video intro">
-                <img src="assets/images/projects/robotics/team-640.jpg" alt="Teammates working in the lab, from the video intro" width="640" height="360" loading="lazy">
-              </a>
-            </li>
-          </ul>
-          <a class="text-link project-link" href="https://youtu.be/jecqkfXiu6M" target="_blank" rel="noopener noreferrer">
-            Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span>
-          </a>
+          <h2 id="robotics-title" class="case-title">Beyond the Lines: An Autonomous LEGO Robotics Project</h2>
+          <p class="case-summary">A LEGO Mindstorms EV3 robot, programmed in JavaScript, that follows a line along a set path and crosses a junction by switching to gyro-guided straight driving.</p>
+        </header>
+
+        <div class="case-grid">
+          <div class="case-main">
+          <div class="case-video">
+            <a class="video-thumb" href="https://youtu.be/jecqkfXiu6M" data-video-id="jecqkfXiu6M" data-title="Beyond the Lines"
+               target="_blank" rel="noopener noreferrer">
+              <img src="assets/images/projects/robotics/track-1280.jpg"
+                   srcset="assets/images/projects/robotics/track-640.jpg 640w, assets/images/projects/robotics/track-1280.jpg 1280w"
+                   sizes="(max-width: 900px) 100vw, 720px"
+                   alt="The EV3 robot on the black-tape test path" width="1280" height="720" loading="lazy">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Play video: Beyond the Lines</span>
+            </a>
+            <p class="video-links">
+              <a href="https://youtu.be/jecqkfXiu6M" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+              <a href="https://vimeo.com/1250792826" target="_blank" rel="noopener noreferrer">Backup on Vimeo <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+            </p>
+          </div>
+
+            <section class="role-box" aria-label="My role">
+              <h3>My role</h3>
+              <p>I wrote the first draft of our JavaScript code together with Nadir Babazade, and I explained how the code works in our video.</p>
+            </section>
+
+            <section class="case-section">
+              <h3>How the code works</h3>
+              <ol class="steps">
+                <li><strong>Calibration.</strong> The robot reads the colour sensor on white, then on black, and sets the threshold halfway: <code>(white + black) / 2</code>.</li>
+                <li><strong>Line reading.</strong> Each reading becomes a number from −1 (black) through 0 (the edge of the line) to +1 (white).</li>
+                <li><strong>Route plan.</strong> Two arrays describe the route. <code>modes = [1, 0, 1]</code> means: follow the right edge, drive straight on the gyro, then follow the right edge again. <code>endAt</code> says where each step ends, measured with the motor encoders.</li>
+                <li><strong>Steering.</strong> <code>steer = gain·error + cornerGain·error³ + kd·(error − lastError)</code>. This is a PD controller with an extra cubic term: small errors give gentle corrections, large ones in tight turns give sharp corrections.</li>
+                <li><strong>Gyro straight mode.</strong> To cross the junction or the black block, the robot drives straight and keeps its heading with <code>fix = gyroGain · drift</code>, using a smoothed average heading.</li>
+                <li><strong>Safety.</strong> The robot stops if it loses the line for more than 4 seconds, or when the Down button is pressed.</li>
+              </ol>
+            </section>
+
+            <section class="case-section">
+              <h3>Challenges</h3>
+              <p>
+                Hardware faults delayed us twice, by about 20 minutes each time. Swapping the robot
+                for another one showed that the problem was the robot, not our code.
+              </p>
+            </section>
+
+          </div>
+
+          <aside class="case-aside" aria-label="Project details">
+            <section class="aside-block">
+              <h3>Team &amp; roles</h3>
+              <ul class="team-list">
+                <li>
+                  <span class="team-name">Oruj Heydarov</span>
+                  <span class="team-role">Team leader. Improved the code, fixed the cabling and the colour and gyro sensor placement, edited the video.</span>
+                </li>
+                <li>
+                  <span class="team-name">Nadir Babazade</span>
+                  <span class="team-role">Co-wrote the first draft of the code and recorded the video.</span>
+                </li>
+                <li>
+                  <span class="team-name">Ahmad Abubakirov</span>
+                  <span class="team-role">Improved the code and tested it on the path.</span>
+                </li>
+                <li class="is-me">
+                  <span class="team-name">Aykhan Alakbarov <span class="me-tag">me</span></span>
+                  <span class="team-role">Co-wrote the first draft of the code with Nadir and explained the code in the video.</span>
+                </li>
+              </ul>
+            </section>
+            <section class="aside-block">
+              <h3>Tools</h3>
+              <ul class="tech-list"><li>LEGO Mindstorms EV3</li><li>Colour sensor</li><li>Gyro sensor</li><li>Motor encoders</li><li>MakeCode (JavaScript)</li></ul>
+            </section>
+            <section class="aside-block">
+              <h3>Skills used</h3>
+              <ul class="chip-list" data-render="project-skills" data-project="robotics"></ul>
+            </section>
+            <section class="aside-block">
+              <h3>Photos</h3>
+              <ul class="gallery" aria-label="Photos">
+                <li>
+                  <a class="gallery-item" href="assets/images/projects/robotics/track-1280.jpg" data-caption="Placing the EV3 robot on the line-following test path">
+                    <img src="assets/images/projects/robotics/track-640.jpg" alt="Placing the EV3 robot on the line-following test path" width="640" height="360" loading="lazy">
+                  </a>
+                </li>
+                <li>
+                  <a class="gallery-item" href="assets/images/projects/robotics/code-1280.jpg" data-caption="Our line-following code in the MakeCode JavaScript editor">
+                    <img src="assets/images/projects/robotics/code-640.jpg" alt="Our line-following code in the MakeCode JavaScript editor" width="640" height="360" loading="lazy">
+                  </a>
+                </li>
+                <li>
+                  <a class="gallery-item" href="assets/images/projects/robotics/team-1280.jpg" data-caption="Teammates working in the lab, from the video intro">
+                    <img src="assets/images/projects/robotics/team-640.jpg" alt="Teammates working in the lab, from the video intro" width="640" height="360" loading="lazy">
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </aside>
         </div>
       </article>
     </div>
