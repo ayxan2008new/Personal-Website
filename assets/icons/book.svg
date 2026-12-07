@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Open book</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f0a93b"/></linearGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b98a"/><stop offset="1" stop-color="#a8622e"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b6ff"/><stop offset="1" stop-color="#7b5cff"/></linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9d86ff"/><stop offset="1" stop-color="#5a3fd6"/></linearGradient>
+  </defs>
+  <path d="M64 30 C50 20 30 18 12 22 V104 C30 100 50 102 64 112 C78 102 98 100 116 104 V22 C98 18 78 20 64 30 Z" fill="#f4f1ff" stroke="url(#violet)" stroke-width="6"/>
+  <path d="M64 30 V112" stroke="url(#violet)" stroke-width="5"/>
+  <path d="M24 44 H52 M24 58 H52 M24 72 H48 M76 44 H104 M76 58 H104 M76 72 H100" stroke="url(#gold)" stroke-width="5"/>
+</svg>
