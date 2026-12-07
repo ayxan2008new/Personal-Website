@@ -69,7 +69,7 @@ export function initMobileNav() {
   });
 
   // Reset when the window grows back to desktop size
-  window.matchMedia("(min-width: 721px)").addEventListener("change", (event) => {
+  window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
     if (event.matches) setMenu(false);
   });
 }

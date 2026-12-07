@@ -359,6 +359,112 @@
   }
 }
 
+/* Game call to action ---------------------------------------------------- */
+.play-cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(160, 120, 255, 0.3), transparent 60%),
+    linear-gradient(135deg, #0b1230 0%, #1a1650 60%, #3a2470 100%);
+  color: #eef0ff;
+  text-decoration: none;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.4s var(--ease);
+}
+
+.play-cta:hover {
+  transform: translateY(-3px);
+}
+
+.play-cta:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.play-cta-sky {
+  position: relative;
+  width: 96px;
+  height: 72px;
+}
+
+.play-cta-sky span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd27a;
+  box-shadow: 0 0 12px 3px rgba(255, 196, 90, 0.6);
+}
+
+.play-cta-sky span:nth-child(1) { left: 4px;  top: 60px; }
+.play-cta-sky span:nth-child(2) { left: 18px; top: 34px; }
+.play-cta-sky span:nth-child(3) { left: 32px; top: 6px; }
+.play-cta-sky span:nth-child(4) { left: 56px; top: 6px; }
+.play-cta-sky span:nth-child(5) { left: 70px; top: 34px; }
+.play-cta-sky span:nth-child(6) { left: 84px; top: 60px; }
+
+.play-cta-body {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.play-cta .eyebrow {
+  color: #ffd27a;
+  margin: 0;
+}
+
+.play-cta-title {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.play-cta-text {
+  color: #c9cdf0;
+}
+
+.play-cta-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(238, 240, 255, 0.4);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  transition: transform 0.4s var(--ease), background-color 0.2s ease, color 0.2s ease;
+}
+
+.play-cta:hover .play-cta-arrow {
+  transform: translateX(4px);
+  background: #ffd27a;
+  color: #0b1230;
+}
+
+@media (max-width: 640px) {
+  .play-cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: var(--space-5);
+  }
+
+  .play-cta-sky {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-cta:hover,
+  .play-cta:hover .play-cta-arrow {
+    transform: none;
+  }
+}
+
 /* Responsive ------------------------------------------------------------- */
 @media (max-width: 860px) {
   .hero-inner {
