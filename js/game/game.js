@@ -151,6 +151,49 @@ function showCard(content, origin) {
   }
 }
 
+/* ----- Sound (off by default, never saved) ---------------------------------------
+   Small chimes made with Web Audio, so there are no sound files to load. */
+const soundBtn = document.querySelector("[data-sound]");
+let audio = null;
+let soundOn = false;
+
+const TUNES = {
+  reveal: [[784, 0], [988, 0.07], [1175, 0.14]],
+  good: [[659, 0], [880, 0.09]],
+  nudge: [[220, 0, "sine", 0.18]],
+  badge: [[523, 0], [659, 0.08], [784, 0.16], [1047, 0.24]],
+  finish: [[523, 0], [659, 0], [784, 0], [1047, 0.18]],
+};
+
+function playSound(kind) {
+  if (!soundOn || !audio || !TUNES[kind]) return;
+  const now = audio.currentTime;
+  TUNES[kind].forEach(([freq, at, type = "triangle", length = 0.35]) => {
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, now + at);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + at + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + at + length);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(now + at);
+    osc.stop(now + at + length + 0.05);
+  });
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  if (soundOn && !audio) {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    audio = Context ? new Context() : null;
+  }
+  audio?.resume?.();
+  soundBtn.setAttribute("aria-pressed", String(soundOn));
+  soundBtn.querySelector("[data-sound-icon]").textContent = soundOn ? "🔊" : "🔇";
+  playSound("good");
+}
+
 /* ----- Status line above the sky --------------------------------------------- */
 function setCount(count) {
   if (state.screen !== "sky") return;
@@ -272,7 +315,7 @@ function finishChapter(id, stars) {
       ],
     });
   }
-  rewards.chapterDone(id);
+  playSound(rewards.chapterDone(id) ? "badge" : "finish");
 }
 
 /* ----- Shared tools handed to every chapter ------------------------------------ */
@@ -291,6 +334,7 @@ const api = {
   onComplete: () => finishChapter(1, 3),
   onFound: (star) => rewards.found(star.id),
   use: (id) => rewards.use(id),
+  sound: playSound,
 };
 const rewards = createRewards();
 
@@ -321,6 +365,7 @@ if (sky) {
   resetBtn.addEventListener("click", resetAll);
   mapBtn.addEventListener("click", openMap);
   albumBtn.addEventListener("click", openAlbum);
+  soundBtn.addEventListener("click", toggleSound);
   document.querySelectorAll("[data-portal]").forEach((button) => button.addEventListener("click", openMap));
   tallQuery.addEventListener("change", () => state.screen === "map" && openMap());
   // Tapping the sky (not a button) while an animation plays skips it

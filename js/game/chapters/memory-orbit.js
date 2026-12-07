@@ -163,7 +163,7 @@ export function start(root, api) {
   showCard({
     icon: chapter.icon,
     title: chapter.name,
-    text: "The logos you collected are in orbit. Match each logo with its fact: drag one onto the other, or tap both. The orbit pauses while you aim.",
+    text: `The logos you collected are in orbit. Match each logo with its fact: drag one onto the other, or tap both.${reduceMotion.matches ? "" : " The orbit pauses while you aim."}`,
     left: "Two rounds of six. A wrong match just gives you a hint.",
   });
   root.querySelector(".mo-logo")?.focus({ preventScroll: true });

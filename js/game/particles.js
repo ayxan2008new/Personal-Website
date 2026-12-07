@@ -6,9 +6,10 @@
    drawn on one overlay canvas inside the shared animation loop.
    ========================================================================== */
 
-import { onFrame, fitCanvas } from "./sky.js";
+import { onFrame, fitCanvas, reduceMotion } from "./sky.js";
 
-const MAX_PARTICLES = 700; // per reveal; the whole game stays under ~1,500
+const MAX_PARTICLES = 700; // per reveal
+const LIMIT = 1500;        // never more than this many alive at once
 const BURST = 0.3;         // seconds the burst lasts
 const MORPH = 0.7;         // seconds to fly into the logo
 const HOLD = 0.05;         // seconds the formed logo glows before it is done
@@ -137,7 +138,7 @@ export function createParticles(canvas) {
     /* Burst from (x, y) and form the logo centred on (cx, cy) at `size` px.
        Resolves when the logo has formed; returns a handle to fade it. */
     morph(logo, from, center, size) {
-      const points = samplePoints(logo, MAX_PARTICLES);
+      const points = samplePoints(logo, Math.max(0, Math.min(MAX_PARTICLES, LIMIT - particles.length)));
       const scale = size / logo.width;
       const group = { age: 0, alpha: 1, done: false, fading: false };
       const formed = new Promise((resolve) => (group.resolve = resolve));
@@ -174,6 +175,8 @@ export function createParticles(canvas) {
 
     /* A plain burst of gold sparks from (x, y) that fades out */
     burst(x, y, count = 260) {
+      count = Math.min(count, LIMIT - particles.length);
+      if (reduceMotion.matches || count <= 0) return;
       const group = { age: 0, alpha: 1, done: true, fading: false, spark: true };
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
