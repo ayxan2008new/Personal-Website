@@ -75,7 +75,7 @@
   transform: translate(-50%, -50%);
   border-style: solid;
   border-width: 9px 0 9px 15px;
-  border-color: transparent transparent transparent var(--text);
+  border-color: transparent transparent transparent var(--on-media);
 }
 
 .video-thumb:hover .play-icon,

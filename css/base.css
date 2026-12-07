@@ -5,6 +5,8 @@
 
 /* 1. Design tokens -------------------------------------------------------- */
 :root {
+  /* Colour: dark theme (default) */
+  color-scheme: dark;
   --bg: #0b0c0e;
   --surface: #131518;
   --surface-2: #1a1d21;
@@ -13,20 +15,85 @@
   --text: #ecebe6;
   --muted: #a0a7af;
   --accent: #ff8a4c;
+  --accent-hover: #ffa06c;
   --accent-soft: rgba(255, 138, 76, 0.12);
-  --accent-ink: #160a03;   /* text on accent background */
+  --accent-ink: #160a03;          /* text on an accent background */
   --bronze: #d2905c;
+  --ok: #7fd6a4;
+  --glow: rgba(255, 138, 76, 0.07);
+  --dot: rgba(236, 235, 230, 0.09);
+  --header-bg: rgba(11, 12, 14, 0.72);
+  --header-bg-solid: rgba(11, 12, 14, 0.88);
+  --menu-bg: rgba(11, 12, 14, 0.97);
+  --code-bg: rgba(19, 21, 24, 0.94);
+  --code-str: #f2c38f;
+  --on-media: #f5f5f2;            /* text/icons drawn over photos */
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.25rem, 2.3vw, 1.6rem);
+  --text-2xl: clamp(1.9rem, 4vw, 2.8rem);
+  --text-3xl: clamp(2.2rem, 5.5vw, 4rem);
+  --text-display: clamp(3rem, 8.5vw, 6.4rem);
 
   --font-sans: "Geist", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 
+  /* Radius */
   --radius-sm: 8px;
   --radius: 14px;
   --radius-lg: 22px;
+  --radius-pill: 999px;
+
   --max-width: 1160px;
   --header-h: 72px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light theme: every text colour passes WCAG AA on --bg and --surface */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #f1eee7;
+  --border: #e4dfd5;
+  --border-strong: #cfc8ba;
+  --text: #17191c;
+  --muted: #545b65;
+  --accent: #b83c0a;
+  --accent-hover: #9a3208;
+  --accent-soft: rgba(184, 60, 10, 0.1);
+  --accent-ink: #ffffff;
+  --bronze: #96571f;
+  --ok: #15803d;
+  --glow: rgba(184, 60, 10, 0.06);
+  --dot: rgba(23, 25, 28, 0.08);
+  --header-bg: rgba(247, 245, 240, 0.75);
+  --header-bg-solid: rgba(247, 245, 240, 0.92);
+  --menu-bg: rgba(247, 245, 240, 0.98);
+  --code-bg: rgba(255, 255, 255, 0.95);
+  --code-str: #a1500b;
+  --shadow-sm: 0 2px 8px rgba(40, 32, 20, 0.08);
+  --shadow-lg: 0 24px 60px rgba(40, 32, 20, 0.16);
 }
 
 /* 2. Base ----------------------------------------------------------------- */
@@ -48,7 +115,7 @@ body {
   display: flex;
   flex-direction: column;
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-base);
   line-height: 1.65;
   color: var(--text);
   background: var(--bg);

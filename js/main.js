@@ -5,6 +5,7 @@
    ========================================================================== */
 
 import { initHeader, initMobileNav } from "./components/nav.js";
+import { initTheme } from "./components/theme.js";
 import { initTabs } from "./components/tabs.js";
 import { initVideos, initLightbox } from "./components/gallery.js";
 
@@ -118,6 +119,7 @@ function initYear() {
   });
 }
 
+initTheme();
 initHeader();
 initMobileNav();
 initReveal();

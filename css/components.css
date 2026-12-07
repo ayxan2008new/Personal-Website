@@ -34,7 +34,7 @@
 }
 
 .btn-primary:hover {
-  background: #ffa06c;
+  background: var(--accent-hover);
 }
 
 .btn-ghost {
@@ -98,7 +98,7 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%),
-              rgba(255, 138, 76, 0.07), transparent 65%);
+              var(--glow), transparent 65%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -218,7 +218,7 @@
   height: 44px;
   font-size: 1.6rem;
   line-height: 1;
-  color: var(--text);
+  color: var(--on-media);
   background: rgba(11, 12, 14, 0.7);
   border: 1px solid var(--border-strong);
   border-radius: 50%;
@@ -292,8 +292,8 @@
 }
 
 .copy-btn.is-copied {
-  border-color: #7fd6a4;
-  color: #7fd6a4;
+  border-color: var(--ok);
+  color: var(--ok);
 }
 
 .copy-status {

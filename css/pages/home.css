@@ -15,7 +15,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(236, 235, 230, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
@@ -152,12 +152,12 @@
   left: -2.5rem;
   bottom: 0;
   width: min(355px, 100% + 2rem);
-  background: rgba(19, 21, 24, 0.94);
+  background: var(--code-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
 
@@ -179,7 +179,7 @@
 
 .code-status {
   margin-left: auto;
-  color: #7fd6a4;
+  color: var(--ok);
 }
 
 .code-card pre {
@@ -195,7 +195,7 @@
 }
 
 .t-key { color: var(--text); }
-.t-str { color: #f2c38f; }
+.t-str { color: var(--code-str); }
 .t-num { color: var(--accent); }
 
 .caret {

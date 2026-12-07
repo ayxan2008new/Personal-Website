@@ -8,7 +8,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 12, 14, 0.72);
+  background: var(--header-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
@@ -17,7 +17,7 @@
 
 .site-header.is-scrolled {
   border-bottom-color: var(--border);
-  background: rgba(11, 12, 14, 0.88);
+  background: var(--header-bg-solid);
 }
 
 .header-inner {
@@ -124,22 +124,38 @@
   color: var(--accent-ink);
 }
 
-/* GitHub repo icon in the header */
-.header-github {
+/* Round icon buttons in the header (theme toggle, GitHub) */
+.icon-btn {
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  margin-left: 0.25rem;
+  padding: 0;
   color: var(--muted);
+  background: transparent;
   border: 1px solid var(--border-strong);
   border-radius: 12px;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.3s var(--ease);
 }
 
-.header-github:hover {
+.icon-btn:hover {
   color: var(--text);
   border-color: var(--text);
+}
+
+/* Theme toggle: show the sun in dark mode (click for light) and the moon in light mode */
+.theme-toggle .icon-moon,
+[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+.theme-toggle:active {
+  transform: rotate(-20deg);
 }
 
 /* Hamburger button (mobile only) */
@@ -251,7 +267,7 @@
     top: var(--header-h);
     left: 0;
     right: 0;
-    background: rgba(11, 12, 14, 0.97);
+    background: var(--menu-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
