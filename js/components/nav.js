@@ -28,11 +28,31 @@ export function initMobileNav() {
     setMenu(toggle.getAttribute("aria-expanded") !== "true");
   });
 
-  // Escape closes the menu and returns focus to the button
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    if (!nav.classList.contains("is-open")) return;
+
+    // Escape closes the menu and returns focus to the button
+    if (event.key === "Escape") {
       setMenu(false);
       toggle.focus();
+      return;
+    }
+
+    // Focus trap: Tab / Shift+Tab cycle between the button and the menu links
+    if (event.key === "Tab") {
+      const items = [toggle, ...nav.querySelectorAll("a")];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (!items.includes(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
