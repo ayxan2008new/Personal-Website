@@ -32,7 +32,8 @@
 
 .game-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  align-items: start;
   gap: var(--space-5);
 }
 
@@ -41,6 +42,8 @@
   --sky-text: #eef0ff;
   position: relative;
   aspect-ratio: 16 / 10;
+  max-height: 72vh;
+  min-height: 280px;
   overflow: hidden;
   border-radius: var(--radius-lg);
   background:
@@ -176,16 +179,58 @@
   pointer-events: none;
 }
 
+/* Fact card ------------------------------------------------------------------ */
+.star-card {
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  scroll-margin-bottom: var(--space-4);
+}
+
+.star-card.is-new {
+  animation: card-in 0.35s var(--ease);
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.star-card-icon {
+  margin: 0 0 var(--space-3);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.star-card-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+}
+
+.star-card-text {
+  margin: 0;
+  color: var(--muted);
+}
+
 /* Responsive ----------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 640px) {
   .sky {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
+    max-height: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sky-dust span,
-  .star-core {
+  .star-core,
+  .star-card.is-new {
     animation: none;
   }
 

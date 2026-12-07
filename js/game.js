@@ -29,6 +29,11 @@ const list = document.querySelector("[data-stars]");
 const countEl = document.querySelector("[data-count]");
 const totalEl = document.querySelector("[data-total]");
 const resetBtn = document.querySelector("[data-reset]");
+const card = document.querySelector("[data-card]");
+const cardIcon = document.querySelector("[data-card-icon]");
+const cardTitle = document.querySelector("[data-card-title]");
+const cardText = document.querySelector("[data-card-text]");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const tallQuery = window.matchMedia("(max-width: 640px)");
 
 const found = new Set(load());
@@ -66,7 +71,7 @@ function renderStars() {
     button.dataset.id = star.id;
     button.dataset.part = A_SHAPE[index % 6];
     button.innerHTML = `<span class="star-core" aria-hidden="true"></span><span class="star-icon" aria-hidden="true">${star.icon}</span>`;
-    button.addEventListener("click", () => discover(star, index));
+    button.addEventListener("click", () => discover(star));
     li.append(button);
     list.append(li);
     buttons.push(button);
@@ -91,16 +96,37 @@ function update() {
   countEl.textContent = found.size;
 }
 
-function discover(star, index) {
+function showCard(icon, title, text) {
+  cardIcon.textContent = icon;
+  cardTitle.textContent = title;
+  cardText.textContent = text;
+
+  card.classList.remove("is-new");
+  void card.offsetWidth; // restart the entrance animation
+  card.classList.add("is-new");
+
+  // On phones the card is below the sky: bring it into view if it is hidden
+  const rect = card.getBoundingClientRect();
+  if (rect.top > window.innerHeight - 80) {
+    card.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+  }
+}
+
+function discover(star) {
   found.add(star.id);
   save();
   update();
+
+  const left = skyStars.length - found.size;
+  const hint = left === 0 ? "" : ` ${left} more to find.`;
+  showCard(star.icon, star.title, star.text + hint);
 }
 
 function reset() {
   found.clear();
   save();
   update();
+  showCard("✨", "Find the stars", "The sky is dark again. Each star you light up shows one fact here.");
   buttons[0].focus();
 }
 
