@@ -1,0 +1,196 @@
+/* ==========================================================================
+   game.css: "Aykhan's Sky" (game.html)
+   The sky is always a night sky, in both the light and the dark theme,
+   so its colours are fixed here instead of using the theme tokens.
+   ========================================================================== */
+
+.game {
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.game-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.game-count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.game-count strong {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* The sky ----------------------------------------------------------------- */
+.sky {
+  --sky-text: #eef0ff;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 80% at 80% 0%, rgba(160, 120, 255, 0.25), transparent 60%),
+    linear-gradient(180deg, #0b1230 0%, #1a1650 55%, #3a2470 100%);
+  box-shadow: var(--shadow-lg);
+  color: var(--sky-text);
+}
+
+.sky-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sky-dust span {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.5;
+  animation: twinkle var(--speed) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.15; }
+  to { opacity: 0.9; }
+}
+
+.moon {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  width: clamp(36px, 6vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset -12px 6px 0 0 #f6efd2;
+  filter: drop-shadow(0 0 12px rgba(246, 239, 210, 0.45));
+  transform: rotate(-20deg);
+}
+
+.sky-noscript {
+  position: absolute;
+  inset: auto var(--space-4) var(--space-4);
+  margin: 0;
+}
+
+.sky-noscript a {
+  color: inherit;
+}
+
+/* Stars --------------------------------------------------------------------- */
+.star-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--sky-text);
+}
+
+.star-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #dfe4ff;
+  box-shadow: 0 0 10px 3px rgba(200, 210, 255, 0.55);
+  animation: pulse 3s ease-in-out infinite;
+  transition: transform 0.3s var(--ease), background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.star:hover .star-core {
+  transform: scale(1.5);
+}
+
+.star:focus-visible {
+  outline: 2px solid #ffd27a;
+  outline-offset: 2px;
+}
+
+@keyframes pulse {
+  50% { transform: scale(0.75); opacity: 0.7; }
+}
+
+.star.is-found .star-core {
+  width: 14px;
+  height: 14px;
+  background: #ffd27a;
+  box-shadow: 0 0 18px 6px rgba(255, 196, 90, 0.6);
+  animation: none;
+}
+
+.star-icon {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  font-size: 1.05rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.star.is-found .star-icon {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Constellation lines (drawn in the finale) */
+.constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Responsive ----------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .sky {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-dust span,
+  .star-core {
+    animation: none;
+  }
+
+  .star-core,
+  .star-icon {
+    transition: none;
+  }
+}

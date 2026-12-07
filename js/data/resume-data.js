@@ -50,7 +50,7 @@ export const backgroundSkills = [
     name: "Academic English",
     evidence: "Completed ADA University's EAPP programme (2026): academic writing, reading, speaking and presentation.",
   },
-  // Evidence for these four is added once Aykhan confirms where he used them.
+  // Mentioned as plain information, without an evidence line.
   { id: "c", name: "C", evidence: null },
   { id: "java", name: "Java", evidence: null },
   { id: "python", name: "Python", evidence: null },
@@ -88,3 +88,79 @@ export const projectSkills = {
   ],
   website: ["HTML", "CSS", "JavaScript", "Git & GitHub", "GitHub Pages"],
 };
+
+/* Aykhan's Sky (game.html): twelve stars, background only, no projects. */
+export const skyStars = [
+  {
+    id: "lyceum",
+    icon: "🏫",
+    title: "Ganja Lyceum",
+    text: "I graduated in 2025 from the Ganja Lyceum of Physics, Mathematics and Informatics, a specialised school with an advanced curriculum in all three.",
+  },
+  {
+    id: "bronze-2024",
+    icon: "🥉",
+    title: "Bronze, 2024",
+    text: "My first bronze medal at the Republican Olympiad in Informatics.",
+  },
+  {
+    id: "bronze-2025",
+    icon: "🥉",
+    title: "Bronze, 2025",
+    text: "A year later I won bronze at the Republican Olympiad in Informatics again.",
+  },
+  {
+    id: "gold-medal",
+    icon: "🏅",
+    title: "Gold Medal, 2025",
+    text: "The Gold Medal (Qızıl nişan) for excellence in general secondary education, awarded when I finished school.",
+  },
+  {
+    id: "exam",
+    icon: "🎓",
+    title: "283 / 300",
+    text: "My score on the Grade XI school-leaving examination in 2025.",
+  },
+  {
+    id: "ada",
+    icon: "🏛",
+    title: "ADA through the Olympiad",
+    text: "I was admitted to ADA University in 2025 on the basis of my olympiad achievement. I now study for a BSc in Computer Science there.",
+  },
+  {
+    id: "eapp",
+    icon: "💬",
+    title: "EAPP, 2026",
+    text: "I completed ADA University's English for Academic and Professional Purposes programme: academic writing, reading, speaking and presentation.",
+  },
+  {
+    id: "cpp",
+    icon: "⚙️",
+    title: "C++ and competitive programming",
+    text: "C++ is my main language. I use it for olympiad problems and on Codeforces, where I have solved 561 problems.",
+  },
+  {
+    id: "languages",
+    icon: "💻",
+    title: "C, Java and Python",
+    text: "Other languages I know besides C++.",
+  },
+  {
+    id: "oop",
+    icon: "🧱",
+    title: "Object-oriented programming",
+    text: "Classes, objects and the other ideas of OOP are part of what I know.",
+  },
+  {
+    id: "algorithms",
+    icon: "🌳",
+    title: "Algorithms and data structures",
+    text: "The core of my olympiad preparation.",
+  },
+  {
+    id: "problem-solving",
+    icon: "🧩",
+    title: "Problem solving and analytical thinking",
+    text: "I enjoy solving logical problems. Olympiads taught me to break a hard problem into small steps and pick an approach that is fast enough.",
+  },
+];
