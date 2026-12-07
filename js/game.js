@@ -204,6 +204,25 @@ function makeDust(count = 90) {
   dust.append(frag);
 }
 
+/* Now and then a shooting star crosses the sky (never with reduced motion,
+   and not while the tab is hidden). Purely decorative. */
+function shootingStars() {
+  const next = () => setTimeout(launch, 6000 + Math.random() * 8000);
+  function launch() {
+    if (!reduceMotion.matches && !document.hidden) {
+      const streak = document.createElement("span");
+      streak.className = "shooting-star";
+      streak.setAttribute("aria-hidden", "true");
+      streak.style.left = `${10 + Math.random() * 50}%`;
+      streak.style.top = `${Math.random() * 35}%`;
+      streak.addEventListener("animationend", () => streak.remove(), { once: true });
+      sky.append(streak);
+    }
+    next();
+  }
+  next();
+}
+
 if (sky && list) {
   totalEl.textContent = skyStars.length;
   makeDust();
@@ -219,4 +238,5 @@ if (sky && list) {
     if (isComplete()) drawLines(false);
   }).observe(sky);
   resetBtn.addEventListener("click", reset);
+  shootingStars();
 }
