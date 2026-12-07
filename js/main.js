@@ -15,34 +15,11 @@
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// 1. GitHub links -------------------------------------------------------------
-// Fill these in to show the GitHub buttons everywhere, e.g.
-//   const GITHUB = { user: "your-username", repo: "your-repo" };
-// If left empty, they are detected automatically when the site runs on
-// GitHub Pages (https://<user>.github.io/<repo>/). Locally, they stay hidden
-// so the site never shows a broken link.
-const GITHUB = { user: "", repo: "" };
-
-function getGitHub() {
-  if (GITHUB.user) return GITHUB;
-
-  const host = window.location.hostname;
-  if (!host.endsWith(".github.io")) return null;
-
-  const user = host.replace(".github.io", "");
-  const firstSegment = window.location.pathname.split("/").filter(Boolean)[0];
-  const repo = firstSegment && !firstSegment.endsWith(".html") ? firstSegment : host;
-  return { user, repo };
-}
-
-const github = getGitHub();
-if (github) {
-  document.querySelectorAll("[data-github]").forEach((link) => {
-    const base = `https://github.com/${github.user}`;
-    link.href = link.dataset.github === "repo" && github.repo ? `${base}/${github.repo}` : base;
-    link.hidden = false;
-  });
-}
+// 1. GitHub ----------------------------------------------------------------------
+// The links are hardcoded in the HTML so they work without JavaScript.
+// This constant is kept for scripts that need the repo address.
+const GITHUB = { user: "ayxan2008new", repo: "Personal-Website" };
+window.GITHUB = GITHUB;
 
 // 2. Header: border on scroll -----------------------------------------------
 const header = document.querySelector(".site-header");
