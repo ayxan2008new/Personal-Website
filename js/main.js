@@ -8,6 +8,7 @@ import { initHeader, initMobileNav } from "./components/nav.js";
 import { initTheme } from "./components/theme.js";
 import { initTabs } from "./components/tabs.js";
 import { initVideos, initLightbox } from "./components/gallery.js";
+import { initSkills } from "./components/skills.js";
 
 // Tells the inline fallback in <head> that the module loaded
 window.__siteReady = true;
@@ -120,6 +121,7 @@ function initYear() {
 }
 
 initTheme();
+initSkills();
 initHeader();
 initMobileNav();
 initReveal();

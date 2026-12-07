@@ -123,43 +123,6 @@
         <p class="card-sub">Entered ADA University through the competition-based admission route.</p>
       </section>
 
-      <!-- Skills (interactive tabs) -->
-      <section class="card bento-skills" aria-labelledby="skills-title" data-reveal>
-        <div class="card-head">
-          <h2 id="skills-title" class="card-title">Skills</h2>
-        </div>
-
-        <div class="tabs" role="tablist" aria-label="Skill categories">
-          <button class="tab" type="button" role="tab" id="tab-languages" aria-selected="true" aria-controls="panel-languages">Languages</button>
-          <button class="tab" type="button" role="tab" id="tab-concepts" aria-selected="false" aria-controls="panel-concepts" tabindex="-1">Core concepts</button>
-          <button class="tab" type="button" role="tab" id="tab-learning" aria-selected="false" aria-controls="panel-learning" tabindex="-1">Learning now</button>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-languages" aria-labelledby="tab-languages" tabindex="0">
-          <ul class="skill-grid">
-            <li class="skill"><span class="skill-icon" aria-hidden="true">J</span>Java</li>
-            <li class="skill"><span class="skill-icon" aria-hidden="true">C++</span>C++</li>
-            <li class="skill"><span class="skill-icon" aria-hidden="true">Py</span>Python</li>
-          </ul>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-concepts" aria-labelledby="tab-concepts" tabindex="0">
-          <ul class="skill-grid">
-            <li class="skill"><span class="skill-icon" aria-hidden="true">O(n)</span>Algorithms &amp; Data Structures</li>
-            <li class="skill"><span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>Competitive Programming</li>
-          </ul>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-learning" aria-labelledby="tab-learning" tabindex="0">
-          <p class="panel-note">Topics I'm actively learning right now.</p>
-          <ul class="skill-grid skill-grid-learning">
-            <li class="skill"><span class="skill-icon" aria-hidden="true">{ }</span>Object-Oriented Programming</li>
-            <li class="skill"><span class="skill-icon" aria-hidden="true">API</span>Backend Development</li>
-            <li class="skill"><span class="skill-icon" aria-hidden="true">git</span>Git &amp; GitHub</li>
-          </ul>
-        </div>
-      </section>
-
       <!-- Interests -->
       <section class="card bento-interests spotlight" aria-labelledby="interests-title" data-reveal style="--d: 1">
         <h2 id="interests-title" class="card-title">Interests</h2>
@@ -192,6 +155,38 @@
         </ol>
       </section>
     </div>
+
+    <!-- ===== Skills: two groups, never mixed (data: js/data/resume-data.js) ===== -->
+    <section class="container skills-section" aria-labelledby="skills-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Skills</p>
+          <h2 id="skills-title" class="section-title">Where each skill <em>comes from</em></h2>
+        </div>
+      </div>
+
+      <div class="skills-split">
+        <article class="card skills-block" aria-labelledby="bg-skills-title" data-reveal>
+          <h3 id="bg-skills-title" class="card-title">Background skills</h3>
+          <p class="card-sub">From my lyceum years and olympiad experience.</p>
+          <div class="skills-body" data-render="background-skills">
+            <noscript><p>Turn on JavaScript to see the list of skills.</p></noscript>
+          </div>
+        </article>
+
+        <article class="card skills-block" aria-labelledby="project-skills-title" data-reveal style="--d: 1">
+          <h3 id="project-skills-title" class="card-title">Skills from projects</h3>
+          <p class="card-sub">Only the parts I did myself in each project.</p>
+          <div class="skills-body" data-render="project-skills">
+            <noscript><p>Turn on JavaScript to see the list of skills.</p></noscript>
+          </div>
+          <p class="team-note">
+            All three course projects were team work in Team 63 with Oruj Heydarov (team leader),
+            Nadir Babazade and Ahmad Abubakirov. Each of us did 25% of every project.
+          </p>
+        </article>
+      </div>
+    </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="container contact-inner" data-reveal>
