@@ -9,6 +9,7 @@ import { skyStars } from "../data/resume-data.js";
 import { initSky, reduceMotion } from "./sky.js";
 import { createParticles, loadLogo } from "./particles.js";
 import { playTransform } from "./transforms.js";
+import { renderVisual } from "./visuals.js";
 
 
 /* Star positions in % of the sky. The twelve points are the corners of two
@@ -35,6 +36,8 @@ const card = document.querySelector("[data-card]");
 const cardIcon = document.querySelector("[data-card-icon]");
 const cardTitle = document.querySelector("[data-card-title]");
 const cardText = document.querySelector("[data-card-text]");
+const cardVisual = document.querySelector("[data-card-visual]");
+const cardLeft = document.querySelector("[data-card-left]");
 const finale = document.querySelector("[data-finale]");
 const lines = document.querySelector(".constellation");
 
@@ -141,19 +144,50 @@ function update() {
   countEl.textContent = found.size;
 }
 
-function showCard(icon, title, text) {
-  cardIcon.textContent = icon;
-  cardTitle.textContent = title;
-  cardText.textContent = text;
-
-  card.classList.remove("is-new");
-  void card.offsetWidth; // restart the entrance animation
-  card.classList.add("is-new");
+/* Show a card. `content` is { star } for a fact, or { icon, title, text }.
+   `origin` (viewport point) is where the card unfolds from. */
+function showCard(content, origin) {
+  const { star } = content;
+  if (star) {
+    const sources = star.logos || [star.logo];
+    cardIcon.replaceChildren(
+      ...sources.map((src) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "";
+        return img;
+      })
+    );
+  } else {
+    cardIcon.textContent = content.icon;
+  }
+  cardTitle.textContent = star ? star.title : content.title;
+  cardText.textContent = star ? star.text : content.text;
+  cardLeft.textContent = content.left || "";
+  const visual = star ? renderVisual(star) : null;
+  cardVisual.replaceChildren(...(visual ? [visual.node] : []));
+  cardVisual.hidden = !visual;
 
   // On phones the card is below the sky: bring it into view if it is hidden
   const rect = card.getBoundingClientRect();
   if (rect.top > window.innerHeight - 80) {
-    card.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+    card.scrollIntoView({ block: "nearest", behavior: "auto" });
+  }
+
+  card.getAnimations().forEach((animation) => animation.cancel());
+  if (origin && !reduceMotion.matches) {
+    // Unfold from the logo: scale and blur to sharp, growing out of `origin`
+    const box = card.getBoundingClientRect();
+    card.style.transformOrigin = `${origin.x - box.left}px ${origin.y - box.top}px`;
+    card.animate(
+      [
+        { transform: "scale(0.12)", filter: "blur(10px)", opacity: 0 },
+        { transform: "scale(1)", filter: "blur(0)", opacity: 1 },
+      ],
+      { duration: 550, easing: "cubic-bezier(.2,.8,.25,1)" }
+    );
+  } else {
+    card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduceMotion.matches ? 250 : 350 });
   }
 }
 
@@ -164,7 +198,7 @@ function discover(star) {
 
   const left = skyStars.length - found.size;
   const hint = left === 0 ? "" : ` ${left} more to find.`;
-  showCard(star.icon, star.title, star.text + hint);
+  showCard({ star, left: hint.trim() }, lastOrigin);
 
   if (isComplete() && !wasComplete) showFinale(true);
 }
@@ -173,6 +207,7 @@ function discover(star) {
 const stage = document.querySelector("[data-stage]");
 const particles = createParticles(document.querySelector(".fx-canvas"));
 let current = null; // the reveal that is playing, if any
+let lastOrigin = null; // viewport point the next card unfolds from
 
 function stageGeometry(button) {
   const skyRect = sky.getBoundingClientRect();
@@ -235,6 +270,8 @@ async function reveal(star, index) {
   };
   current = run;
   const geometry = stageGeometry(buttons[index]);
+  const skyBox = sky.getBoundingClientRect();
+  lastOrigin = { x: skyBox.left + geometry.center.x, y: skyBox.top + geometry.center.y };
   sky.classList.add("is-revealing");
 
   if (!reduceMotion.matches) {
@@ -248,11 +285,11 @@ async function reveal(star, index) {
         if (!run.skipped) {
           showStage(star, geometry);
           morph.fade();
-          await wait(300, run);
+          await wait(150, run);
         }
         if (!run.skipped) {
           await playTransform(stage, star, run);
-          await wait(250, run);
+          await wait(120, run);
         }
       }
     } catch {
@@ -274,7 +311,7 @@ function reset() {
   found.clear();
   update();
   hideFinale();
-  showCard("✨", "Find the stars", "The sky is dark again. Each star you light up shows one fact here.");
+  showCard({ icon: "✨", title: "Find the stars", text: "The sky is dark again. Each star you light up shows one fact here." });
   buttons[0].focus();
 }
 
