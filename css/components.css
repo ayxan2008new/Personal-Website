@@ -1,0 +1,311 @@
+/* ==========================================================================
+   components.css
+   Reusable pieces: buttons, links, cards, gallery, lightbox, contact section.
+   ========================================================================== */
+
+/* 5. Buttons & links ------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.35rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background-color 0.2s ease,
+              border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background: #ffa06c;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  border-color: var(--text);
+}
+
+.btn-sm {
+  padding: 0.6rem 1.05rem;
+  font-size: 0.88rem;
+}
+
+.btn-arrow {
+  transition: transform 0.25s var(--ease);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.text-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* 6. Cards (shared) & spotlight hover ------------------------------------- */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.4s var(--ease);
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+}
+
+/* Soft light that follows the pointer (position set by js/main.js) */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(255, 138, 76, 0.07), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.5rem;
+}
+
+.card-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.card-icon {
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+/* Photo gallery */
+.gallery {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.gallery-item {
+  display: block;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease), opacity 0.2s ease;
+  opacity: 0.9;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+/* Lightbox */
+.lightbox {
+  width: min(100% - 2rem, 1100px);
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox[open] {
+  animation: lightbox-in 0.3s var(--ease);
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.lightbox-figure {
+  margin: 0;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: calc(100vh - 9rem);
+  object-fit: contain;
+  background: #000;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.lightbox-caption {
+  padding: 0.9rem 4.5rem 1rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.lightbox-count {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.lightbox-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--text);
+  background: rgba(11, 12, 14, 0.7);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lightbox-close { top: 0.75rem; right: 0.75rem; }
+.lightbox-prev  { top: 40%; left: 0.75rem; }
+.lightbox-next  { top: 40%; right: 0.75rem; }
+
+/* 13. Contact ------------------------------------------------------------- */
+.contact {
+  padding-block: clamp(4rem, 9vw, 7rem);
+  border-top: 1px solid var(--border);
+}
+
+.contact-title {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+  margin-bottom: 1.25rem;
+}
+
+.contact-text {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+
+.email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(1.15rem, 3vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.45s var(--ease), color 0.2s ease;
+}
+
+.email-link:hover {
+  background-size: 100% 1px;
+  color: var(--accent);
+}
+
+.email-arrow {
+  transition: transform 0.3s var(--ease);
+}
+
+.email-link:hover .email-arrow {
+  transform: translate(3px, -3px);
+}
+
+.copy-btn.is-copied {
+  border-color: #7fd6a4;
+  color: #7fd6a4;
+}
+
+.copy-status {
+  min-height: 1.5em;
+  margin: 1rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Responsive ------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .card {
+    padding: 1.4rem;
+  }
+}

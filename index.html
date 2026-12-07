@@ -10,9 +10,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add("js");</script>
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+  <script>
+    /* Reveal-on-scroll content is hidden only while JS runs. If the module
+       can't load (e.g. the file is opened via file://), show everything. */
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      if (!window.__siteReady) document.documentElement.classList.remove("js");
+    }, 2000);
+  </script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>

@@ -1,0 +1,160 @@
+/* ==========================================================================
+   pages/projects.css
+   Projects page: project grid, cards, video thumbnails.
+   ========================================================================== */
+
+/* 12. Projects ------------------------------------------------------------ */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+.project-media {
+  position: relative;
+  z-index: 1;
+  padding: 0.6rem 0.6rem 0;
+}
+
+.video-thumb,
+.video-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 8px);
+  overflow: hidden;
+  background: #000;
+}
+
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* crops YouTube's letterbox bars */
+  opacity: 0.85;
+  transition: transform 0.6s var(--ease), opacity 0.3s ease;
+}
+
+.video-thumb:hover img {
+  transform: scale(1.04);
+  opacity: 1;
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  background: rgba(11, 12, 14, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(236, 235, 230, 0.35);
+  border-radius: 50%;
+  transition: transform 0.3s var(--ease), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.play-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--text);
+}
+
+.video-thumb:hover .play-icon,
+.video-thumb:focus-visible .play-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.video-thumb:hover .play-icon::after,
+.video-thumb:focus-visible .play-icon::after {
+  border-left-color: var(--accent-ink);
+}
+
+.project-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.project-cat {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.project-title {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.project-desc {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.tech-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tech-list li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.project-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Responsive ------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 0;
+  }
+}

@@ -1,0 +1,364 @@
+/* ==========================================================================
+   pages/about.css
+   About page: bento grid, skills tabs, goals path.
+   ========================================================================== */
+
+/* 10. About: bento grid --------------------------------------------------- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.bento-profile  { grid-column: span 2; grid-row: span 2; }
+.bento-skills   { grid-column: span 2; }
+.bento-path     { grid-column: 1 / -1; }
+
+.bento-profile p {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.bento-profile {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fact row pinned to the bottom of the profile card */
+.profile-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.profile-facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.profile-facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border: 1px solid var(--border-strong);
+}
+
+.profile-head .card-title {
+  font-size: 1.45rem;
+  margin-bottom: 0.15rem;
+}
+
+.bento-medal {
+  color: var(--bronze);
+}
+
+.bento-medal .card-title,
+.bento-medal .card-sub {
+  color: var(--text);
+}
+
+.bento-medal .card-sub {
+  color: var(--muted);
+}
+
+.medal-icon {
+  transition: transform 0.6s var(--ease);
+}
+
+.bento-medal:hover .medal-icon {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.medal-count {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--bronze);
+}
+
+.bento-medal .card-title {
+  margin-top: 1.25rem;
+}
+
+.tag-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-list li {
+  font-size: 0.88rem;
+  padding: 0.35rem 0.8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease);
+}
+
+.tag-list li:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.path {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  counter-reset: none;
+}
+
+.path-step {
+  position: relative;
+  padding: 1.25rem 1.25rem 0 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+/* Dot on the line for each step */
+.path-step::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--accent);
+  transition: background-color 0.2s ease;
+}
+
+.path-step:first-child::before {
+  background: var(--accent);
+}
+
+.path-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.path-step p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* 11. About: skills tabs -------------------------------------------------- */
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  margin: 0.5rem 0 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.tab {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.25s ease;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.tab-panel:focus-visible {
+  outline-offset: 6px;
+}
+
+/* Panel entrance when a tab is selected */
+.tab-panel.is-entering .skill {
+  animation: skill-in 0.45s var(--ease) both;
+}
+
+.tab-panel.is-entering .skill:nth-child(2) { animation-delay: 0.05s; }
+.tab-panel.is-entering .skill:nth-child(3) { animation-delay: 0.1s; }
+
+@keyframes skill-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.skill-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  font-weight: 500;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease, transform 0.3s var(--ease);
+}
+
+.skill:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.skill-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 10px;
+}
+
+/* "Learning now" items are visibly distinct: dashed and quieter */
+.skill-grid-learning .skill {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+
+.skill-grid-learning .skill-icon {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.panel-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
+/* Responsive ------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-profile   { grid-column: 1 / -1; grid-row: auto; }
+  .bento-skills,
+  .bento-interests { grid-column: 1 / -1; }
+}
+
+@media (max-width: 860px) {
+  .path {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .path-step {
+    padding: 0 0 1.5rem 1.5rem;
+    border-top: 0;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .path-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .path-step::before {
+    top: 0.3rem;
+    left: -5px;
+  }
+}
+
+@media (max-width: 720px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-profile,
+  .bento-skills,
+  .bento-interests,
+  .bento-path {
+    grid-column: auto;
+  }
+
+  .tabs {
+    display: flex;
+    border-radius: var(--radius);
+  }
+
+  .tab {
+    flex: 1;
+    padding-inline: 0.4rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .profile-facts {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
