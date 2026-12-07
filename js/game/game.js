@@ -10,7 +10,7 @@ import { initSky, reduceMotion } from "./sky.js";
 import { createParticles, loadLogo } from "./particles.js";
 import { playTransform } from "./transforms.js";
 import { renderVisual } from "./visuals.js";
-import { createConnections } from "./connections.js";
+import { createConnections, playFinale } from "./connections.js";
 
 
 /* Star positions in % of the sky. The twelve points are the corners of two
@@ -41,6 +41,7 @@ const cardVisual = document.querySelector("[data-card-visual]");
 const cardLeft = document.querySelector("[data-card-left]");
 const cardLinks = document.querySelector("[data-card-links]");
 const finale = document.querySelector("[data-finale]");
+const finaleLayer = document.querySelector("[data-finale-layer]");
 const lines = document.querySelector(".constellation");
 
 const tallQuery = window.matchMedia("(max-width: 640px)");
@@ -103,14 +104,45 @@ function pixelPoints() {
 
 const connections = createConnections(lines, sky, (id) => pixelPoints()[skyStars.findIndex((s) => s.id === id)]);
 
-function showFinale(animate) {
+function newRun() {
+  current?.skip();
+  const run = {
+    skipped: false,
+    onSkip: [],
+    skip() {
+      if (this.skipped) return;
+      this.skipped = true;
+      this.onSkip.forEach((fn) => fn());
+    },
+  };
+  current = run;
+  return run;
+}
+
+async function showFinale(animate) {
   sky.classList.add("is-complete");
+  if (animate && !reduceMotion.matches) {
+    const run = newRun();
+    sky.classList.add("is-finale");
+    const { width, height } = sky.getBoundingClientRect();
+    await playFinale({ layer: finaleLayer, stars: skyStars, points: pixelPoints(), width, height, run });
+    sky.classList.remove("is-finale");
+    if (current === run) current = null;
+    if (!isComplete()) return; // Start over was pressed during the finale
+    particles.burst(width / 2, height * 0.45);
+  }
   connections.showAA(pixelPoints(), animate);
+  const skyBox = sky.getBoundingClientRect();
+  showCard(
+    { icon: "🌌", title: "The sky is complete", text: "All 12 stars are lit. Joined up, they spell AA, my initials." },
+    animate ? { x: skyBox.left + skyBox.width / 2, y: skyBox.top + skyBox.height / 2 } : null
+  );
   finale.hidden = false;
 }
 
 function hideFinale() {
-  sky.classList.remove("is-complete");
+  current?.skip();
+  sky.classList.remove("is-complete", "is-finale");
   connections.clear();
   finale.hidden = true;
 }
@@ -248,17 +280,7 @@ const wait = (ms, run) =>
   });
 
 async function reveal(star, index) {
-  current?.skip(); // finish any reveal that is still playing
-  const run = {
-    skipped: false,
-    onSkip: [],
-    skip() {
-      if (this.skipped) return;
-      this.skipped = true;
-      this.onSkip.forEach((fn) => fn());
-    },
-  };
-  current = run;
+  const run = newRun(); // finishes any reveal that is still playing
   const geometry = stageGeometry(buttons[index]);
   const skyBox = sky.getBoundingClientRect();
   lastOrigin = { x: skyBox.left + geometry.center.x, y: skyBox.top + geometry.center.y };

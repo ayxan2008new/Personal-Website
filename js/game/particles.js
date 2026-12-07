@@ -85,11 +85,20 @@ export function createParticles(canvas) {
         group.resolve();
       }
       if (group.fading) group.alpha = Math.max(0, group.alpha - dt * 2.5);
+      if (group.spark) {
+        group.alpha = Math.max(0, 1 - group.age / 1.3);
+        if (group.alpha === 0) group.fading = true;
+      }
     });
 
     particles.forEach((p) => {
       const g = p.group;
-      if (g.age < BURST) {
+      if (g.spark) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= 0.95;
+        p.vy = p.vy * 0.95 + 40 * dt;
+      } else if (g.age < BURST) {
         p.x += p.vx * dt;
         p.y += p.vy * dt;
         p.vx *= 0.9;
@@ -161,6 +170,24 @@ export function createParticles(canvas) {
           }
         },
       };
+    },
+
+    /* A plain burst of gold sparks from (x, y) that fades out */
+    burst(x, y, count = 260) {
+      const group = { age: 0, alpha: 1, done: true, fading: false, spark: true };
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 80 + Math.random() * 520;
+        const warm = 180 + Math.floor(Math.random() * 75);
+        particles.push({
+          group, x, y, sx: x, sy: y, tx: x, ty: y, delay: 0,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          color: `rgb(255, ${warm}, ${Math.floor(warm / 2)})`,
+        });
+      }
+      groups.push(group);
+      if (!unsubscribe) unsubscribe = onFrame(step);
     },
 
     /* Remove every particle at once (used when a reveal is skipped) */
