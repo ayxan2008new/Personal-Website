@@ -204,6 +204,68 @@ document.querySelectorAll(".video-thumb[data-video-id]").forEach((thumb) => {
   });
 });
 
+// 8b. Gallery lightbox ----------------------------------------------------------
+// Gallery thumbnails are links to the full image (works without JS).
+// With JS, they open in a <dialog> with previous/next and keyboard support.
+const galleryLinks = document.querySelectorAll(".gallery-item");
+
+if (galleryLinks.length && typeof HTMLDialogElement === "function") {
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+  dialog.setAttribute("aria-label", "Image viewer");
+  dialog.innerHTML = `
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" alt="">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <p class="lightbox-count" aria-live="polite"></p>
+    <button class="lightbox-btn lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+    <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <button class="lightbox-btn lightbox-next" type="button" aria-label="Next image">&#8250;</button>`;
+  document.body.append(dialog);
+
+  const img = dialog.querySelector(".lightbox-img");
+  const caption = dialog.querySelector(".lightbox-caption");
+  const count = dialog.querySelector(".lightbox-count");
+  let group = [];
+  let index = 0;
+
+  function show(i) {
+    index = (i + group.length) % group.length;
+    const link = group[index];
+    img.src = link.href;
+    img.alt = link.querySelector("img").alt;
+    caption.textContent = link.dataset.caption || "";
+    count.textContent = `${index + 1} / ${group.length}`;
+    const single = group.length < 2;
+    dialog.querySelector(".lightbox-prev").hidden = single;
+    dialog.querySelector(".lightbox-next").hidden = single;
+  }
+
+  galleryLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      group = Array.from(link.closest(".gallery").querySelectorAll(".gallery-item"));
+      show(group.indexOf(link));
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
+  dialog.querySelector(".lightbox-prev").addEventListener("click", () => show(index - 1));
+  dialog.querySelector(".lightbox-next").addEventListener("click", () => show(index + 1));
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  });
+
+  // Clicking the dark backdrop (outside the image) closes the viewer
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 // 9. Copy email button ---------------------------------------------------------
 document.querySelectorAll(".copy-btn[data-copy]").forEach((button) => {
   const status = button.closest(".contact-inner")?.querySelector(".copy-status");
