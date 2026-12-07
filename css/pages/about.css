@@ -11,8 +11,9 @@
   padding-bottom: clamp(4rem, 8vw, 6rem);
 }
 
-.bento-profile  { grid-column: span 2; grid-row: span 2; }
-.bento-path     { grid-column: 1 / -1; }
+.bento-profile,
+.bento-honours,
+.bento-path    { grid-column: span 2; }
 
 .bento-profile p {
   color: var(--muted);
@@ -68,43 +69,6 @@
 .profile-head .card-title {
   font-size: 1.45rem;
   margin-bottom: 0.15rem;
-}
-
-.bento-medal {
-  color: var(--bronze);
-}
-
-.bento-medal .card-title,
-.bento-medal .card-sub {
-  color: var(--text);
-}
-
-.bento-medal .card-sub {
-  color: var(--muted);
-}
-
-.medal-icon {
-  transition: transform 0.6s var(--ease);
-}
-
-.bento-medal:hover .medal-icon {
-  transform: rotate(-12deg) scale(1.06);
-}
-
-.medal-count {
-  position: absolute;
-  top: 1rem;
-  right: 1.5rem;
-  margin: 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 4.5rem;
-  line-height: 1;
-  color: var(--bronze);
-}
-
-.bento-medal .card-title {
-  margin-top: 1.25rem;
 }
 
 .tag-list {
@@ -187,7 +151,9 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .bento-profile   { grid-column: 1 / -1; grid-row: auto; }
+  .bento-profile,
+  .bento-honours,
+  .bento-path,
   .bento-interests { grid-column: 1 / -1; }
 }
 
@@ -219,6 +185,7 @@
   }
 
   .bento-profile,
+  .bento-honours,
   .bento-interests,
   .bento-path {
     grid-column: auto;
@@ -348,5 +315,194 @@
   .skill-evidence-row {
     grid-template-columns: 1fr;
     gap: var(--space-1);
+  }
+}
+
+/* Education & honours entries --------------------------------------------- */
+.entry-list {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.entry {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.entry-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-1);
+}
+
+.entry-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  margin-bottom: var(--space-1);
+}
+
+.entry-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* Honours: numbered with a bronze marker */
+.honours-list {
+  counter-reset: honour;
+}
+
+.honours-list .entry {
+  position: relative;
+  padding-left: 2.5rem;
+  counter-increment: honour;
+}
+
+.honours-list .entry::before {
+  content: counter(honour, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: calc(var(--space-4) + 0.1rem);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--bronze);
+}
+
+/* What I did in each project */
+.role-list {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.role-list p {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.role-link {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.role-link:hover {
+  text-decoration: underline;
+}
+
+.role-note {
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+}
+
+/* Timeline --------------------------------------------------------------- */
+.timeline-section {
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: calc(7.5rem + 4px);
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--space-6);
+  padding-bottom: var(--space-5);
+}
+
+/* Dot on the line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 7.5rem;
+  top: 0.45rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--accent);
+}
+
+.timeline-item:last-child::before {
+  background: var(--accent);
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  text-align: right;
+  padding-right: var(--space-2);
+}
+
+.timeline-body h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.timeline-body h3 a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.timeline-body h3 a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.timeline-body p {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 600px) {
+  .timeline::before {
+    left: 4px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    padding-left: var(--space-6);
+  }
+
+  .timeline-item::before {
+    left: 0;
+  }
+
+  .timeline-date {
+    text-align: left;
+    padding: 0;
   }
 }
