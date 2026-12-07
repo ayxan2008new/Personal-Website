@@ -35,7 +35,7 @@ export function starString(count) {
 }
 
 /* Draw the map into `root`. `ready` lists chapters that can be played. */
-export function renderMap(root, { stars, ready, tall, onPlay }) {
+export function renderMap(root, { stars, ready, tall, onPlay, secret, onSecret }) {
   const spots = SPOTS[tall ? "tall" : "wide"];
   const percent = galaxyExplored(stars);
 
@@ -64,7 +64,9 @@ export function renderMap(root, { stars, ready, tall, onPlay }) {
       </div>
       <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${path}"/></svg>
       <ul class="map-planets" aria-label="Chapters">${planets}</ul>
+      ${secret ? `<button class="secret-star" type="button" aria-label="A secret 13th star"><span aria-hidden="true">✦</span></button>` : ""}
     </div>`;
+  root.querySelector(".secret-star")?.addEventListener("click", (event) => onSecret(event.currentTarget));
 
   root.querySelectorAll(".planet").forEach((button) => {
     button.addEventListener("click", () => {

@@ -65,6 +65,7 @@ export function start(root, api) {
       const year = Number(yearButton.dataset.year);
       if (s.year === year) {
         placed.add(s.id);
+        api.use?.(s.id);
         item.closest("li").remove();
         const img = document.createElement("img");
         img.src = s.logo;

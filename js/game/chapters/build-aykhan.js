@@ -109,6 +109,7 @@ export function start(root, api) {
       showCard({ icon: "💡", title: "Not quite", text: `Hint: ${right.short}.`, left: `Question ${index + 1} of ${QUESTIONS.length}.` });
       return;
     }
+    api.use?.(right.id);
     const [x, y] = PINS[index];
     const li = document.createElement("li");
     li.style.setProperty("--x", `${x}%`);

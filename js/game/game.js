@@ -12,6 +12,7 @@ import { createParticles } from "./particles.js";
 import { renderVisual } from "./visuals.js";
 import { createLightTheSky } from "./chapters/light-the-sky.js";
 import { CHAPTERS, renderMap, starString, galaxyExplored } from "./map.js";
+import { createRewards, THANKS_LINKS } from "./rewards.js";
 
 /* Chapters whose code exists; the map shows the rest as "Coming soon" */
 const READY = new Set([1, 2, 3, 4, 5]);
@@ -20,6 +21,7 @@ const sky = document.querySelector("[data-sky]");
 const statusEl = document.querySelector("[data-status]");
 const resetBtn = document.querySelector("[data-reset]");
 const mapBtn = document.querySelector("[data-open-map]");
+const albumBtn = document.querySelector("[data-open-album]");
 const card = document.querySelector("[data-card]");
 const cardIcon = card?.querySelector("[data-card-icon]");
 const cardTitle = card?.querySelector("[data-card-title]");
@@ -73,7 +75,7 @@ const wait = (ms, run) =>
 
 /* ----- The fact card ----------------------------------------------------------
    content: { star } for a fact, or { icon, title, text }; optional left,
-   links, actions [{ label, onClick, primary }] and finale (true shows the
+   links, actions [{ label, onClick or href, primary }] and finale (true shows the
    chapter 1 finale block). `origin` is where the card unfolds from. */
 function showCard(content, origin) {
   const { star } = content;
@@ -109,11 +111,19 @@ function showCard(content, origin) {
 
   cardActions.replaceChildren(
     ...(content.actions || []).map((action) => {
-      const button = document.createElement("button");
-      button.type = "button";
+      const button = document.createElement(action.href ? "a" : "button");
+      if (action.href) {
+        button.href = action.href;
+        if (action.href.startsWith("http")) {
+          button.target = "_blank";
+          button.rel = "noopener";
+        }
+      } else {
+        button.type = "button";
+        button.addEventListener("click", action.onClick);
+      }
       button.className = `btn ${action.primary ? "btn-primary" : "btn-ghost"} btn-sm`;
       button.textContent = action.label;
-      button.addEventListener("click", action.onClick);
       return button;
     })
   );
@@ -160,6 +170,7 @@ function showScreen(name) {
   if (name !== "chapter") screens.chapter.replaceChildren();
   state.screen = name;
   Object.entries(screens).forEach(([key, screen]) => (screen.hidden = key !== name));
+  albumBtn.hidden = name === "album";
   sky.dataset.view = name;
 }
 
@@ -176,6 +187,8 @@ function openMap() {
     ready: READY,
     tall: tallQuery.matches,
     onPlay: playChapter,
+    secret: rewards.allDone(),
+    onSecret: openThanks,
   });
   setStatus(`Chapter map · Galaxy explored: ${galaxyExplored(state.stars)}%`);
   showCard({
@@ -205,6 +218,43 @@ async function playChapter(id) {
   state.chapter = module.start(screens.chapter, { ...api, chapter: info });
 }
 
+/* The secret 13th star: a thank-you and where to go next */
+function openThanks(origin) {
+  const box = origin?.getBoundingClientRect();
+  showCard(
+    { icon: "🌠", title: rewards.thanks.title, text: rewards.thanks.text, actions: THANKS_LINKS },
+    box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : null
+  );
+  if (box) {
+    const skyBox = sky.getBoundingClientRect();
+    particles.burst(box.left - skyBox.left + box.width / 2, box.top - skyBox.top + box.height / 2, 200);
+  }
+}
+
+function openAlbum() {
+  showScreen("album");
+  mapBtn.hidden = !state.stars[1];
+  albumBtn.hidden = true;
+  const summary = rewards.renderAlbum(screens.album, {
+    onOpen(star, cardEl) {
+      const level = rewards.level(star.id);
+      const box = cardEl.getBoundingClientRect();
+      showCard(
+        { star, left: level === 2 ? "Holographic: lit and used again in a chapter." : "Lit. Use it in chapters 2 to 5 to make it holographic." },
+        { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+      );
+    },
+  });
+  setStatus(summary);
+  showCard({
+    icon: "📖",
+    title: "Star Album",
+    text: "One card for each star. A card gets its colour when you light the star, and turns holographic when you use it again in chapters 2 to 5.",
+    actions: [{ label: "Back to the sky", onClick: openSky }, ...(state.stars[1] ? [{ label: "Chapter map", onClick: openMap }] : [])],
+  });
+  screens.album.querySelector(".album-card:not([aria-disabled])")?.focus({ preventScroll: true });
+}
+
 /* Called by a chapter when it is finished */
 function finishChapter(id, stars) {
   state.stars[id] = Math.max(state.stars[id] || 0, stars);
@@ -222,7 +272,7 @@ function finishChapter(id, stars) {
       ],
     });
   }
-  api.onChapterDone?.(id, stars);
+  rewards.chapterDone(id);
 }
 
 /* ----- Shared tools handed to every chapter ------------------------------------ */
@@ -239,13 +289,17 @@ const api = {
   tallQuery,
   finish: finishChapter,
   onComplete: () => finishChapter(1, 3),
+  onFound: (star) => rewards.found(star.id),
+  use: (id) => rewards.use(id),
 };
+const rewards = createRewards();
 
 let chapter1 = null;
 
 function resetAll() {
   current?.skip();
   state.stars = {};
+  rewards.reset();
   chapter1.reset();
   mapBtn.hidden = true;
   openSky();
@@ -266,6 +320,7 @@ if (sky) {
 
   resetBtn.addEventListener("click", resetAll);
   mapBtn.addEventListener("click", openMap);
+  albumBtn.addEventListener("click", openAlbum);
   document.querySelectorAll("[data-portal]").forEach((button) => button.addEventListener("click", openMap));
   tallQuery.addEventListener("change", () => state.screen === "map" && openMap());
   // Tapping the sky (not a button) while an animation plays skips it

@@ -1349,6 +1349,10 @@
   opacity: 0.5;
 }
 
+.sky[data-view="album"] .moon {
+  opacity: 0;
+}
+
 @media (max-width: 640px) {
   .planet-name {
     font-size: 0.78rem;
@@ -1967,6 +1971,261 @@
   }
 }
 
+/* Rewards: toasts, Star Album, secret star ---------------------------------- */
+.toasts {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  gap: 0.5rem;
+  width: min(340px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 211, 110, 0.6);
+  border-radius: 14px;
+  background: #1a1650;
+  color: #eef0ff;
+  font-size: 1rem;
+  line-height: 1.35;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 211, 110, 0.3);
+  animation: toast-in 0.4s cubic-bezier(.2, .8, .25, 1.2) both;
+}
+
+.toast b {
+  display: block;
+  color: #ffd36e;
+}
+
+.toast-icon {
+  font-size: 1.8rem;
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+}
+
+.album {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 3%;
+  padding: 3% 4% 4%;
+  overflow-y: auto;
+}
+
+.album-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.album-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  opacity: 0.55;
+}
+
+.album-badges li.is-earned {
+  border-color: rgba(255, 211, 110, 0.7);
+  background: rgba(255, 211, 110, 0.12);
+  opacity: 1;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 700px;
+}
+
+.album-grid li {
+  display: grid;
+}
+
+.album-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 96px;
+  padding: 0.6rem 0.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(20, 16, 60, 0.75);
+  color: var(--sky-text);
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease-out;
+}
+
+.album-logos {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.album-logos img {
+  width: clamp(30px, 4vw, 44px);
+  height: auto;
+}
+
+.album-logos img:not(:only-child) {
+  width: clamp(16px, 2vw, 22px);
+}
+
+.album-card.is-grey {
+  cursor: default;
+}
+
+.album-card.is-grey .album-logos {
+  filter: grayscale(1) brightness(0.45);
+  opacity: 0.6;
+}
+
+.album-card.is-color {
+  border-color: rgba(180, 140, 255, 0.6);
+}
+
+.album-card.is-holo {
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 18px rgba(180, 140, 255, 0.5);
+}
+
+.album-card.is-holo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 120, 200, 0.35) 35%, rgba(120, 230, 255, 0.35) 50%, rgba(255, 230, 120, 0.35) 65%, transparent 80%);
+  background-size: 250% 100%;
+  background-position: var(--shine, 30%) 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: holo 4s ease-in-out infinite alternate;
+}
+
+.album-card.is-holo:hover::after {
+  animation: none;
+}
+
+@keyframes holo {
+  to {
+    background-position: 90% 0;
+  }
+}
+
+.album-card:not(.is-grey):hover,
+.album-card:focus-visible {
+  border-color: #ffd36e;
+}
+
+.album-card:focus-visible {
+  outline: 2px solid #ffd36e;
+  outline-offset: 2px;
+}
+
+.secret-star {
+  position: absolute;
+  top: 13%;
+  left: 50%;
+  margin: -28px 0 0 -28px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 200, 0.9), rgba(255, 211, 110, 0.25) 45%, transparent 70%);
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  animation: secret-twinkle 1.6s ease-in-out infinite;
+}
+
+.secret-star:focus-visible {
+  outline: 2px solid #ffd36e;
+  outline-offset: 4px;
+}
+
+@keyframes secret-twinkle {
+  50% {
+    transform: scale(1.2) rotate(20deg);
+    filter: drop-shadow(0 0 12px #ffd36e);
+  }
+}
+
+@media (max-width: 900px) {
+  .album-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .album-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .album-card {
+    min-height: 78px;
+    font-size: 0.66rem;
+  }
+
+  .album-badges li {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .secret-star {
+    top: 21%;
+    left: 64%;
+  }
+
+  .toast {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .toast-icon {
+    font-size: 1.3rem;
+  }
+}
+
 /* Responsive ----------------------------------------------------------------- */
 @media (max-width: 900px) {
   .game-layout {
@@ -1987,6 +2246,9 @@
   .planet.is-open .planet-orb,
   .planet.is-wiggling,
   .pair-node.is-wiggling,
+  .toast,
+  .album-card.is-holo::after,
+  .secret-star,
   .ba-option.is-wiggling,
   .ba-pins li,
   .chapter-build.is-done .ba-stage::after,

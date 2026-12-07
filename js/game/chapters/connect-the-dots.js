@@ -78,6 +78,8 @@ export function start(root, api) {
       if (link) {
         done.add(key(idA, idB));
         const mid = pairing.join(a, b);
+        api.use?.(link.from);
+        api.use?.(link.to);
         a.classList.add("is-linked");
         b.classList.add("is-linked");
         api.particles?.burst(mid.x, mid.y, 60);

@@ -95,6 +95,7 @@ export function start(root, api) {
         const s = star(logo.dataset.id);
         if (logo.dataset.id === fact.dataset.id) {
           matched.add(s.id);
+          api.use?.(s.id);
           const box = pairing.centerOf(fact);
           logo.closest("li").remove();
           fact.disabled = true;
