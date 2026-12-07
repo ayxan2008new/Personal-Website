@@ -5,7 +5,8 @@
    starts a new game. No timers, no losing, no points.
    ========================================================================== */
 
-import { skyStars } from "./data/resume-data.js";
+import { skyStars } from "../data/resume-data.js";
+import { initSky, reduceMotion } from "./sky.js";
 
 
 /* Star positions in % of the sky. The twelve points are the corners of two
@@ -34,7 +35,6 @@ const cardTitle = document.querySelector("[data-card-title]");
 const cardText = document.querySelector("[data-card-text]");
 const finale = document.querySelector("[data-finale]");
 const lines = document.querySelector(".constellation");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /* Lines of one letter A, as pairs of point indexes (0 to 5) */
 const A_EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 4]];
@@ -168,41 +168,6 @@ function reset() {
   buttons[0].focus();
 }
 
-/* Background: small twinkling dots, made once */
-function makeDust(count = 90) {
-  const dust = sky.querySelector(".sky-dust");
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < count; i++) {
-    const dot = document.createElement("span");
-    dot.style.left = `${Math.random() * 100}%`;
-    dot.style.top = `${Math.random() * 100}%`;
-    dot.style.setProperty("--size", `${(Math.random() * 1.8 + 0.6).toFixed(2)}px`);
-    dot.style.setProperty("--delay", `${(Math.random() * 6).toFixed(2)}s`);
-    dot.style.setProperty("--speed", `${(Math.random() * 3 + 2.5).toFixed(2)}s`);
-    frag.append(dot);
-  }
-  dust.append(frag);
-}
-
-/* Now and then a shooting star crosses the sky (never with reduced motion,
-   and not while the tab is hidden). Purely decorative. */
-function shootingStars() {
-  const next = () => setTimeout(launch, 6000 + Math.random() * 8000);
-  function launch() {
-    if (!reduceMotion.matches && !document.hidden) {
-      const streak = document.createElement("span");
-      streak.className = "shooting-star";
-      streak.setAttribute("aria-hidden", "true");
-      streak.style.left = `${10 + Math.random() * 50}%`;
-      streak.style.top = `${Math.random() * 35}%`;
-      streak.addEventListener("animationend", () => streak.remove(), { once: true });
-      sky.append(streak);
-    }
-    next();
-  }
-  next();
-}
-
 if (sky && list) {
   totalEl.textContent = skyStars.length;
   // Earlier versions saved progress; clear it so old visitors start fresh too
@@ -211,7 +176,7 @@ if (sky && list) {
   } catch {
     /* storage blocked: nothing to clear */
   }
-  makeDust();
+  initSky(sky);
   renderStars();
   place();
   update();
@@ -220,5 +185,4 @@ if (sky && list) {
     if (isComplete()) drawLines(false);
   }).observe(sky);
   resetBtn.addEventListener("click", reset);
-  shootingStars();
 }

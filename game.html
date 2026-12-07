@@ -27,7 +27,7 @@
     })();
   </script>
   <script type="module" src="js/main.js"></script>
-  <script type="module" src="js/game.js"></script>
+  <script type="module" src="js/game/game.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -89,7 +89,7 @@
 
       <div class="game-layout">
         <div class="sky" data-sky>
-          <div class="sky-dust" aria-hidden="true"></div>
+          <canvas class="sky-canvas" aria-hidden="true"></canvas>
           <div class="moon" aria-hidden="true"></div>
           <svg class="constellation" aria-hidden="true" focusable="false"></svg>
           <ul class="star-list" data-stars aria-label="Stars"></ul>
