@@ -73,9 +73,21 @@
       <p class="lead hero-anim" style="--i: 2">
         Built for SITE 1101 at ADA University as Team 63: Oruj Heydarov (team leader), Nadir
         Babazade, Ahmad Abubakirov and me. We split every project 25% each, and each case study
-        below says exactly which part was mine.
+        below says exactly which part was mine. After them come two things I work on by myself:
+        Codeforces practice and this website.
       </p>
     </section>
+
+    <div class="container filter-bar" data-filter hidden>
+      <div class="filter-buttons" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn" type="button" data-filter-value="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter-value="hardware" aria-pressed="false">Hardware</button>
+        <button class="filter-btn" type="button" data-filter-value="community" aria-pressed="false">Community</button>
+        <button class="filter-btn" type="button" data-filter-value="robotics" aria-pressed="false">Robotics</button>
+        <button class="filter-btn" type="button" data-filter-value="personal" aria-pressed="false">Personal</button>
+      </div>
+      <p class="filter-status" role="status" aria-live="polite" data-filter-status></p>
+    </div>
 
     <div class="container case-list">
       <!-- ===== Project 1: Hardware ===== -->
@@ -501,6 +513,119 @@ motors.largeBC.<span class="t-fn">steer</span>(-fix, speed)</code></pre>
                   </a>
                 </li>
               </ul>
+            </section>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ===== Personal: Codeforces ===== -->
+      <article id="codeforces" class="case case-personal" data-category="personal" aria-labelledby="codeforces-title">
+        <header class="case-head" data-reveal>
+          <p class="case-meta">
+            <span class="case-cat">Personal</span>
+            <span>Ongoing</span>
+          </p>
+          <h2 id="codeforces-title" class="case-title">Competitive programming on Codeforces</h2>
+          <p class="case-summary">Where I practise algorithms on my own, under the handle TheAlgoKhan.</p>
+        </header>
+
+        <div class="case-grid" data-reveal>
+          <div class="case-main">
+            <dl class="stat-list">
+              <div class="stat">
+                <dt>Problems solved</dt>
+                <dd>561</dd>
+              </div>
+              <div class="stat">
+                <dt>Current rating</dt>
+                <dd>1451</dd>
+              </div>
+              <div class="stat">
+                <dt>Highest rating</dt>
+                <dd>1565 <span class="stat-note">Specialist</span></dd>
+              </div>
+            </dl>
+            <p class="stat-date">Numbers from my Codeforces profile, December 2026.</p>
+
+            <section class="case-section">
+              <h3>What it is</h3>
+              <p>
+                Codeforces runs timed contests and keeps an archive of past problems. I write my solutions
+                in C++. This is the same kind of practice that got me to the Republican Olympiad in
+                Informatics, and every problem I have solved is listed on my profile.
+              </p>
+            </section>
+          </div>
+
+          <aside class="case-aside" aria-label="Codeforces links">
+            <section class="aside-block">
+              <h3>Links</h3>
+              <p>
+                <a class="text-link" href="https://codeforces.com/profile/TheAlgoKhan" target="_blank" rel="noopener noreferrer">
+                  TheAlgoKhan on Codeforces <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              </p>
+            </section>
+            <section class="aside-block">
+              <h3>Tools</h3>
+              <ul class="tech-list">
+                <li>C++</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ===== Personal: this website ===== -->
+      <article id="website" class="case case-personal" data-category="personal" aria-labelledby="website-title">
+        <header class="case-head" data-reveal>
+          <p class="case-meta">
+            <span class="case-cat">Personal</span>
+            <span>SITE 1101</span>
+            <time datetime="2026-12">December 2026</time>
+          </p>
+          <h2 id="website-title" class="case-title">This website</h2>
+          <p class="case-summary">My portfolio for SITE 1101, written by hand in HTML, CSS and JavaScript, with no framework and no build step.</p>
+        </header>
+
+        <div class="case-grid" data-reveal>
+          <div class="case-main">
+            <section class="case-section">
+              <h3>What is in it</h3>
+              <ul class="plain-list">
+                <li>A light and dark theme that follows your system setting and remembers your choice.</li>
+                <li>A mobile menu you can use with the keyboard, and Esc closes it.</li>
+                <li>The truth-table demo and the code excerpt on this page.</li>
+                <li>Project data kept in one file (<code>js/data/resume-data.js</code>), so the skills lists on every page come from the same place.</li>
+              </ul>
+            </section>
+
+            <section class="case-section">
+              <h3>How it was made</h3>
+              <p>
+                I used an AI assistant (Claude) to help with code and layout, and checked every fact on
+                the site myself. The README in the repository explains how AI was used.
+              </p>
+            </section>
+          </div>
+
+          <aside class="case-aside" aria-label="Website details">
+            <section class="aside-block">
+              <h3>Links</h3>
+              <ul class="plain-list link-list">
+                <li>
+                  <a class="text-link" href="https://github.com/ayxan2008new/Personal-Website" target="_blank" rel="noopener noreferrer">
+                    Source code on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="text-link" href="https://ayxan2008new.github.io/Personal-Website/">Live site</a>
+                </li>
+              </ul>
+            </section>
+            <section class="aside-block">
+              <h3>Skills used</h3>
+              <ul class="chip-list" data-render="project-skills" data-project="website"></ul>
             </section>
           </aside>
         </div>

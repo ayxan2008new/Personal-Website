@@ -10,6 +10,7 @@ import { initTabs } from "./components/tabs.js";
 import { initVideos, initLightbox } from "./components/gallery.js";
 import { initSkills } from "./components/skills.js";
 import { initGatesDemo } from "./components/gates-demo.js";
+import { initFilter } from "./components/filter.js";
 
 // Tells the inline fallback in <head> that the module loaded
 window.__siteReady = true;
@@ -129,6 +130,7 @@ initReveal();
 initTyping();
 initTabs();
 initGatesDemo();
+initFilter();
 initSpotlight();
 initVideos();
 initLightbox();
