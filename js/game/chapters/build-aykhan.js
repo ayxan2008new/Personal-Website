@@ -1,9 +1,9 @@
 /* ==========================================================================
    Chapter 2: Build Aykhan (the conclusion)
-   Six picture questions, one per part of the story. Each right answer
-   fills the empty silhouette a little more and pins that logo next to it.
-   After the sixth, the silhouette turns into my photo with a shine.
-   Every picture has a text name, so the questions work without images.
+   Six questions, one per part of the story, answered with words (no
+   logos or pictures). Each right answer fills the empty silhouette a
+   little more and pins a short tag next to it. After the sixth, the
+   silhouette turns into my photo with a shine.
    ========================================================================== */
 
 import { skyStars } from "../../data/resume-data.js";
@@ -17,19 +17,23 @@ function wiggle(el) {
   el.addEventListener("animationend", () => el.classList.remove("is-wiggling"), { once: true });
 }
 
-/* answer: the star whose logo is right. Wrong options are plain pictures
-   (emoji) or a logo that belongs to a different question. */
+/* `star` links each question to its fact in resume-data.js (for the card
+   and the hint); `tag` is the word pinned next to the figure. The first
+   option is the right one; `order` shuffles how they are shown. */
 const QUESTIONS = [
-  { ask: "Which language does Aykhan use most?", answer: "cpp", options: [{ star: "cpp" }, { emoji: "🍎", name: "An apple" }, { img: "assets/icons/python.svg", name: "Python" }] },
-  { ask: "Where did he finish school?", options: [{ emoji: "🏰", name: "A castle" }, { star: "lyceum" }, { emoji: "🚀", name: "A rocket" }], answer: "lyceum" },
-  { ask: "What did he win at the olympiad, in 2024 and again in 2025?", options: [{ emoji: "🏆", name: "A trophy" }, { emoji: "⚽", name: "A football" }, { star: "bronze-2025", name: "A bronze medal" }], answer: "bronze-2025" },
-  { ask: "Which award did he get for finishing school?", options: [{ star: "gold-medal", name: "A gold medal" }, { emoji: "🎻", name: "A violin" }, { emoji: "🍕", name: "A pizza" }], answer: "gold-medal" },
-  { ask: "What opened the door to ADA University for him?", options: [{ emoji: "🚗", name: "A car" }, { star: "ada", name: "A key: his olympiad achievement" }, { emoji: "🎲", name: "A dice" }], answer: "ada" },
-  { ask: "Which programme did he complete at ADA in 2026?", options: [{ emoji: "🎸", name: "A guitar" }, { emoji: "🏀", name: "A basketball" }, { star: "eapp", name: "EAPP: English for Academic and Professional Purposes" }], answer: "eapp" },
+  { star: "cpp", tag: "C++", ask: "Which language does Aykhan use most?", options: ["C++", "JavaScript", "PHP"], order: [1, 0, 2] },
+  { star: "lyceum", tag: "Lyceum", ask: "Where did he finish school?", options: ["A lyceum of physics, mathematics and informatics in Ganja", "A music school in Baku", "A sports academy"], order: [2, 0, 1] },
+  { star: "bronze-2025", tag: "Bronze ×2", ask: "What did he win at the Republican Olympiad in Informatics?", options: ["Bronze, in 2024 and again in 2025", "Gold, in 2023", "A prize for robotics design"], order: [1, 2, 0] },
+  { star: "gold-medal", tag: "Gold Medal", ask: "Which award did he get for finishing school?", options: ["The Gold Medal (Qızıl nişan)", "A sports trophy", "A music competition prize"], order: [0, 2, 1] },
+  { star: "ada", tag: "ADA", ask: "How was he admitted to ADA University?", options: ["Through his olympiad achievement", "Through a sports scholarship", "Through an art portfolio"], order: [2, 0, 1] },
+  { star: "eapp", tag: "EAPP", ask: "Which programme did he complete at ADA in 2026?", options: ["English for Academic and Professional Purposes (EAPP)", "A design course", "A business course"], order: [1, 2, 0] },
 ];
 
-/* Where each pinned logo sits around the figure (percent of the stage) */
-const PINS = [[14, 22], [86, 22], [8, 54], [92, 54], [18, 86], [82, 86]];
+/* Where each pinned tag sits around the figure (percent of the stage) */
+const PINS = {
+  wide: [[6, 20], [94, 20], [2, 50], [98, 50], [6, 84], [94, 84]],
+  tall: [[12, 14], [88, 14], [12, 38], [88, 38], [12, 62], [88, 62]],
+};
 
 const FIGURE = `
   <svg class="ba-figure" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
@@ -71,10 +75,6 @@ export function start(root, api) {
   const photo = root.querySelector(".ba-photo");
   const stage = root.querySelector(".ba-stage");
 
-  function optionName(option) {
-    return option.name || star(option.star).title;
-  }
-
   function fill(parts) {
     level.style.transform = `translateY(${220 - (220 * parts) / QUESTIONS.length}px)`;
   }
@@ -84,42 +84,34 @@ export function start(root, api) {
     setStatus(`Chapter 2 · Question ${index + 1} of ${QUESTIONS.length}`);
     questionEl.textContent = q.ask;
     optionsEl.replaceChildren(
-      ...q.options.map((option) => {
+      ...q.order.map((i) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "ba-option";
-        button.setAttribute("aria-label", optionName(option));
-        if (option.emoji) {
-          button.innerHTML = `<span class="ba-emoji" aria-hidden="true">${option.emoji}</span>`;
-        } else {
-          const img = document.createElement("img");
-          img.src = option.img || star(option.star).logo;
-          img.alt = "";
-          button.append(img);
-        }
-        button.addEventListener("click", () => choose(option, button));
+        button.textContent = q.options[i];
+        button.addEventListener("click", () => choose(i === 0, button));
         return button;
       })
     );
     optionsEl.querySelector("button").focus({ preventScroll: true });
   }
 
-  function choose(option, button) {
+  function choose(correct, button) {
     if (stopped) return;
     const q = QUESTIONS[index];
-    const right = star(q.answer);
-    if (option.star !== q.answer) {
+    const right = star(q.star);
+    if (!correct) {
       wiggle(button);
       api.sound?.("nudge");
       showCard({ icon: "💡", title: "Not quite", text: `Hint: ${right.short}.`, left: `Question ${index + 1} of ${QUESTIONS.length}.` });
       return;
     }
     api.use?.(right.id);
-    const [x, y] = PINS[index];
+    const [x, y] = PINS[api.tallQuery.matches ? "tall" : "wide"][index];
     const li = document.createElement("li");
     li.style.setProperty("--x", `${x}%`);
     li.style.setProperty("--y", `${y}%`);
-    li.innerHTML = `<img src="${right.logo}" alt="${right.title}">`;
+    li.textContent = q.tag;
     pins.append(li);
     index += 1;
     fill(index);
@@ -128,7 +120,7 @@ export function start(root, api) {
     api.particles?.burst(box.left - sky.left + (box.width * x) / 100, box.top - sky.top + (box.height * y) / 100, 50);
     api.sound?.("good");
     if (index < QUESTIONS.length) {
-      showCard({ star: right, left: `${QUESTIONS.length - index} more to go.` });
+      showCard({ icon: "✅", title: right.title, text: right.text, left: `${QUESTIONS.length - index} more to go.` });
       ask();
     } else {
       reveal();
@@ -164,8 +156,8 @@ export function start(root, api) {
   showCard({
     icon: chapter.icon,
     title: chapter.name,
-    text: "Answer six picture questions about my story. Every right answer adds a piece to the figure. Who will it be?",
-    left: "A wrong picture just gives you a hint.",
+    text: "Answer six questions about my story. Every right answer adds a piece to the figure. Who will it be?",
+    left: "A wrong answer just gives you a hint.",
   });
   ask();
 

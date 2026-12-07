@@ -56,7 +56,7 @@ Every page shares the same header and navigation (Home, About, Projects, Contact
 | Chapter | What you do |
 |---------|-------------|
 | 1. Light the Sky | Tap the 12 stars. Each one bursts into particles that form a logo, the logo plays a short animation, and a card shows the fact with a small picture. Related stars are joined by lines; when all 12 are lit they spell **AA** after a timeline and a skill-map finale. |
-| 2. Build Aykhan (the conclusion) | Six picture questions fill a silhouette, which then turns into my photo. The game ends with a thank-you and links to my resume, GitHub and LinkedIn. |
+| 2. Build Aykhan (the conclusion) | Six questions about my story, answered in words, fill a silhouette, which then turns into my photo. The game ends with a thank-you and links to my resume, GitHub and LinkedIn. |
 
 - **Rewards:** a badge for each chapter (Stargazer, Aykhan Expert) and a Star Album whose cards turn from grey to coloured to holographic.
 - **Controls:** mouse, touch and keyboard. Tapping the sky skips an animation.

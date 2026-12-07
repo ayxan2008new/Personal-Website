@@ -1204,7 +1204,8 @@
   opacity: 0.5;
 }
 
-.sky[data-view="album"] .moon {
+.sky[data-view="album"] .moon,
+.sky[data-view="chapter"] .moon {
   opacity: 0;
 }
 
@@ -1305,12 +1306,16 @@
   animation: ba-pin 0.5s cubic-bezier(.2, .8, .25, 1.3) both;
 }
 
-.ba-pins img {
-  display: block;
-  max-width: none;
-  width: clamp(34px, 5vw, 48px);
-  height: auto;
-  filter: drop-shadow(0 0 8px rgba(255, 211, 110, 0.6));
+.ba-pins li {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(255, 211, 110, 0.7);
+  border-radius: 999px;
+  background: rgba(60, 44, 20, 0.75);
+  color: #ffd36e;
+  font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 0 12px rgba(255, 211, 110, 0.35);
 }
 
 @keyframes ba-pin {
@@ -1334,37 +1339,29 @@
 
 .ba-options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
 }
 
 .ba-option {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  min-height: 56px;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 16px;
+  border-radius: 14px;
   background: rgba(20, 16, 60, 0.7);
   color: var(--sky-text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.ba-option img {
-  width: 58%;
-  height: auto;
-}
-
-.ba-emoji {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: 1;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
 
 .ba-option:hover,
 .ba-option:focus-visible {
   border-color: rgba(255, 255, 255, 0.7);
-  transform: translateY(-2px);
+  background: rgba(60, 50, 140, 0.7);
+  transform: translateX(3px);
 }
 
 .ba-option:focus-visible {
@@ -1385,9 +1382,28 @@
   }
 
   .ba-stage {
-    width: auto;
+    width: 100%;
     height: 100%;
-    max-height: 230px;
+    max-height: 240px;
+    aspect-ratio: auto;
+  }
+
+  .ba-figure {
+    inset: 12% auto 0 50%;
+    width: auto;
+    height: 88%;
+    aspect-ratio: 200 / 220;
+    transform: translateX(-50%);
+  }
+
+  .ba-photo,
+  .chapter-build.is-done .ba-stage::after {
+    left: 50%;
+    width: auto;
+    height: 48%;
+    margin-left: 0;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
   }
 
   .ba-question {
@@ -1395,8 +1411,8 @@
   }
 
   .ba-option {
-    aspect-ratio: auto;
-    height: 72px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.9rem;
   }
 }
 
