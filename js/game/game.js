@@ -14,7 +14,7 @@ import { createLightTheSky } from "./chapters/light-the-sky.js";
 import { CHAPTERS, renderMap, starString, galaxyExplored } from "./map.js";
 
 /* Chapters whose code exists; the map shows the rest as "Coming soon" */
-const READY = new Set([1, 2]);
+const READY = new Set([1, 2, 3]);
 
 const sky = document.querySelector("[data-sky]");
 const statusEl = document.querySelector("[data-status]");

@@ -1472,6 +1472,10 @@
   background: rgba(60, 44, 20, 0.6);
 }
 
+.is-ghost {
+  pointer-events: none;
+}
+
 .pair-node.is-ghost {
   position: relative;
   z-index: 3;
@@ -1495,6 +1499,152 @@
   }
 }
 
+/* Chapter 3: Time Travel */
+.chapter-time {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 4%;
+  padding: 4% 4% 5%;
+}
+
+.tt-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tt-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 48px;
+  padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(20, 16, 60, 0.7);
+  color: var(--sky-text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tt-item img {
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+.tt-item:focus-visible,
+.tt-year:focus-visible {
+  outline: 2px solid #ffd36e;
+  outline-offset: 3px;
+}
+
+.tt-item.is-selected {
+  border-color: #b48cff;
+  box-shadow: 0 0 0 3px rgba(180, 140, 255, 0.5), 0 0 24px rgba(180, 140, 255, 0.6);
+}
+
+.tt-item.is-ghost {
+  position: relative;
+  z-index: 3;
+  cursor: grabbing;
+}
+
+.tt-years {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tt-years li {
+  display: grid;
+}
+
+.tt-year {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  align-items: start;
+  align-content: stretch;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 0.4rem;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  color: var(--sky-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tt-year-label {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  font-weight: 600;
+  color: #ffd36e;
+}
+
+.tt-year-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.tt-year-items img {
+  width: clamp(30px, 4.5vw, 44px);
+  height: auto;
+  filter: drop-shadow(0 0 6px rgba(255, 211, 110, 0.5));
+}
+
+.chapter-time.is-dragging .tt-year,
+.chapter-time:has(.tt-item.is-selected) .tt-year {
+  border-color: rgba(180, 140, 255, 0.8);
+  background: linear-gradient(180deg, rgba(180, 140, 255, 0.2), rgba(255, 255, 255, 0.03));
+}
+
+.tt-year.is-glow {
+  animation: year-glow 0.8s ease;
+}
+
+.tt-item.is-wiggling,
+.tt-year.is-wiggling {
+  animation: wiggle 0.4s ease;
+  border-color: #ff8a8a;
+}
+
+@keyframes year-glow {
+  30% {
+    box-shadow: 0 0 0 3px rgba(255, 211, 110, 0.7), 0 0 32px rgba(255, 211, 110, 0.7);
+  }
+}
+
+@media (max-width: 640px) {
+  .tt-item {
+    font-size: 0.75rem;
+    padding-right: 0.55rem;
+  }
+
+  .tt-item img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
 /* Responsive ----------------------------------------------------------------- */
 @media (max-width: 900px) {
   .game-layout {
@@ -1515,6 +1665,9 @@
   .planet.is-open .planet-orb,
   .planet.is-wiggling,
   .pair-node.is-wiggling,
+  .tt-item.is-wiggling,
+  .tt-year.is-wiggling,
+  .tt-year.is-glow,
   .pair-link.is-drawing,
   .viz-orbit-ring,
   .viz-orbit-chip span,
