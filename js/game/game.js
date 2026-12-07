@@ -1,108 +1,47 @@
 /* ==========================================================================
-   game.js: "Aykhan's Sky" (game.html)
-   Twelve star buttons in a night sky. Each one lights up when clicked
-   (or focused with Tab and pressed with Enter / Space). Every page load
-   starts a new game. No timers, no losing, no points.
+   game.js: "Aykhan's Sky" (game.html), the game shell
+   Owns the shared pieces (sky, particles, fact card, skip handling), the
+   screens (chapter 1 sky, chapter map, chapters 2 to 5) and the progress
+   of this visit. Nothing is saved: every page load starts a new game.
+   No timers, no losing.
    ========================================================================== */
 
 import { skyStars } from "../data/resume-data.js";
 import { initSky, reduceMotion } from "./sky.js";
-import { createParticles, loadLogo } from "./particles.js";
-import { playTransform } from "./transforms.js";
+import { createParticles } from "./particles.js";
 import { renderVisual } from "./visuals.js";
-import { createConnections, playFinale } from "./connections.js";
+import { createLightTheSky } from "./chapters/light-the-sky.js";
+import { CHAPTERS, renderMap, starString, galaxyExplored } from "./map.js";
 
-
-/* Star positions in % of the sky. The twelve points are the corners of two
-   flat-topped letter A's, so the finished constellation spells "AA".
-   Wide skies place the letters side by side, tall (phone) skies stack them. */
-const A_SHAPE = ["foot-l", "mid-l", "top-l", "top-r", "mid-r", "foot-r"];
-const LAYOUTS = {
-  wide: [
-    [10, 82], [17, 52], [23, 20], [33, 20], [39, 52], [46, 82],
-    [56, 82], [63, 52], [69, 20], [79, 20], [85, 52], [92, 82],
-  ],
-  tall: [
-    [12, 44], [22, 27], [34, 9], [66, 9], [78, 27], [88, 44],
-    [12, 92], [22, 74], [34, 56], [66, 56], [78, 74], [88, 92],
-  ],
-};
+/* Chapters whose code exists; the map shows the rest as "Coming soon" */
+const READY = new Set([1]);
 
 const sky = document.querySelector("[data-sky]");
-const list = document.querySelector("[data-stars]");
-const countEl = document.querySelector("[data-count]");
-const totalEl = document.querySelector("[data-total]");
+const statusEl = document.querySelector("[data-status]");
 const resetBtn = document.querySelector("[data-reset]");
+const mapBtn = document.querySelector("[data-open-map]");
 const card = document.querySelector("[data-card]");
-const cardIcon = document.querySelector("[data-card-icon]");
-const cardTitle = document.querySelector("[data-card-title]");
-const cardText = document.querySelector("[data-card-text]");
-const cardVisual = document.querySelector("[data-card-visual]");
-const cardLeft = document.querySelector("[data-card-left]");
-const cardLinks = document.querySelector("[data-card-links]");
-const finale = document.querySelector("[data-finale]");
-const finaleLayer = document.querySelector("[data-finale-layer]");
-const lines = document.querySelector(".constellation");
+const cardIcon = card?.querySelector("[data-card-icon]");
+const cardTitle = card?.querySelector("[data-card-title]");
+const cardText = card?.querySelector("[data-card-text]");
+const cardVisual = card?.querySelector("[data-card-visual]");
+const cardLeft = card?.querySelector("[data-card-left]");
+const cardLinks = card?.querySelector("[data-card-links]");
+const cardActions = card?.querySelector("[data-card-actions]");
+const finaleBlock = card?.querySelector("[data-finale]");
+const screens = sky ? Object.fromEntries([...sky.querySelectorAll("[data-screen]")].map((s) => [s.dataset.screen, s])) : {};
 
 const tallQuery = window.matchMedia("(max-width: 640px)");
 
-const found = new Set();
-const buttons = [];
+/* Progress of this visit (not saved) */
+const state = {
+  stars: {},          // chapter id → best stars (1 to 3)
+  screen: "sky",
+  chapter: null,      // running chapter 2 to 5: { id, stop() }
+};
 
-function label(star, index) {
-  return found.has(star.id)
-    ? `Star ${index + 1}: ${star.title} (found)`
-    : `Star ${index + 1} of ${skyStars.length}`;
-}
-
-function renderStars() {
-  skyStars.forEach((star, index) => {
-    const li = document.createElement("li");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "star";
-    button.dataset.id = star.id;
-    button.dataset.part = A_SHAPE[index % 6];
-    const hint = star.logo || star.logos[0];
-    button.innerHTML =
-      `<span class="star-core" aria-hidden="true"></span>` +
-      `<img class="star-hint" src="${hint}" alt="" width="40" height="40" aria-hidden="true">` +
-      `<span class="star-icon" aria-hidden="true">${star.icon}</span>`;
-    button.addEventListener("click", (event) => {
-      event.stopPropagation(); // a click on the sky itself skips a reveal
-      reveal(star, index);
-    });
-    li.append(button);
-    list.append(li);
-    buttons.push(button);
-  });
-}
-
-function currentPoints() {
-  return LAYOUTS[tallQuery.matches ? "tall" : "wide"];
-}
-
-function place() {
-  const points = currentPoints();
-  buttons.forEach((button, index) => {
-    const [x, y] = points[index];
-    button.style.setProperty("--x", `${x}%`);
-    button.style.setProperty("--y", `${y}%`);
-  });
-  connections.redraw(found, pixelPoints());
-}
-
-function isComplete() {
-  return found.size === skyStars.length;
-}
-
-/* Star centres in sky pixels, in data order */
-function pixelPoints() {
-  const { width, height } = sky.getBoundingClientRect();
-  return currentPoints().map(([x, y]) => ({ x: (x / 100) * width, y: (y / 100) * height }));
-}
-
-const connections = createConnections(lines, sky, (id) => pixelPoints()[skyStars.findIndex((s) => s.id === id)]);
+/* ----- Skippable animations ("runs") --------------------------------------- */
+let current = null;
 
 function newRun() {
   current?.skip();
@@ -119,51 +58,28 @@ function newRun() {
   return run;
 }
 
-async function showFinale(animate) {
-  sky.classList.add("is-complete");
-  if (animate && !reduceMotion.matches) {
-    const run = newRun();
-    sky.classList.add("is-finale");
-    const { width, height } = sky.getBoundingClientRect();
-    await playFinale({ layer: finaleLayer, stars: skyStars, points: pixelPoints(), width, height, run });
-    sky.classList.remove("is-finale");
-    if (current === run) current = null;
-    if (!isComplete()) return; // Start over was pressed during the finale
-    particles.burst(width / 2, height * 0.45);
-  }
-  connections.showAA(pixelPoints(), animate);
-  const skyBox = sky.getBoundingClientRect();
-  showCard(
-    { icon: "🌌", title: "The sky is complete", text: "All 12 stars are lit. Joined up, they spell AA, my initials." },
-    animate ? { x: skyBox.left + skyBox.width / 2, y: skyBox.top + skyBox.height / 2 } : null
-  );
-  finale.hidden = false;
+function endRun(run) {
+  if (current === run) current = null;
 }
 
-function hideFinale() {
-  current?.skip();
-  sky.classList.remove("is-complete", "is-finale");
-  connections.clear();
-  finale.hidden = true;
-}
-
-function update() {
-  buttons.forEach((button, index) => {
-    const star = skyStars[index];
-    button.classList.toggle("is-found", found.has(star.id));
-    button.setAttribute("aria-label", label(star, index));
+const wait = (ms, run) =>
+  new Promise((resolve) => {
+    const timer = setTimeout(resolve, ms);
+    run.onSkip.push(() => {
+      clearTimeout(timer);
+      resolve();
+    });
   });
-  countEl.textContent = found.size;
-}
 
-/* Show a card. `content` is { star } for a fact, or { icon, title, text }.
-   `origin` (viewport point) is where the card unfolds from. */
+/* ----- The fact card ----------------------------------------------------------
+   content: { star } for a fact, or { icon, title, text }; optional left,
+   links, actions [{ label, onClick, primary }] and finale (true shows the
+   chapter 1 finale block). `origin` is where the card unfolds from. */
 function showCard(content, origin) {
   const { star } = content;
   if (star) {
-    const sources = star.logos || [star.logo];
     cardIcon.replaceChildren(
-      ...sources.map((src) => {
+      ...(star.logos || [star.logo]).map((src) => {
         const img = document.createElement("img");
         img.src = src;
         img.alt = "";
@@ -171,27 +87,40 @@ function showCard(content, origin) {
       })
     );
   } else {
-    cardIcon.textContent = content.icon;
+    cardIcon.textContent = content.icon || "✨";
   }
   cardTitle.textContent = star ? star.title : content.title;
   cardText.textContent = star ? star.text : content.text;
   cardLeft.textContent = content.left || "";
+
+  const title = (id) => skyStars.find((s) => s.id === id).title;
   cardLinks.replaceChildren(
     ...(content.links || []).map((link) => {
       const li = document.createElement("li");
-      const title = (id) => skyStars.find((s) => s.id === id).title;
       li.innerHTML = `<b>Connected:</b> ${title(link.from)} ↔ ${title(link.to)}. <span></span>`;
       li.querySelector("span").textContent = link.why;
       return li;
     })
   );
-  const visual = star ? renderVisual(star) : null;
+
+  const visual = content.visual ? content.visual : star ? renderVisual(star) : null;
   cardVisual.replaceChildren(...(visual ? [visual.node] : []));
   cardVisual.hidden = !visual;
 
+  cardActions.replaceChildren(
+    ...(content.actions || []).map((action) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `btn ${action.primary ? "btn-primary" : "btn-ghost"} btn-sm`;
+      button.textContent = action.label;
+      button.addEventListener("click", action.onClick);
+      return button;
+    })
+  );
+  finaleBlock.hidden = !content.finale;
+
   // On phones the card is below the sky: bring it into view if it is hidden
-  const rect = card.getBoundingClientRect();
-  if (rect.top > window.innerHeight - 80) {
+  if (card.getBoundingClientRect().top > window.innerHeight - 80) {
     card.scrollIntoView({ block: "nearest", behavior: "auto" });
   }
 
@@ -212,123 +141,115 @@ function showCard(content, origin) {
   }
 }
 
-function discover(star) {
-  const wasComplete = isComplete();
-  found.add(star.id);
-  update();
-  const links = connections.update(found);
-
-  const left = skyStars.length - found.size;
-  const hint = left === 0 ? "" : `${left} more to find.`;
-  showCard({ star, left: hint, links }, lastOrigin);
-
-  if (isComplete() && !wasComplete) showFinale(true);
+/* ----- Status line above the sky --------------------------------------------- */
+function setCount(count) {
+  if (state.screen !== "sky") return;
+  statusEl.innerHTML = `<strong>${count}</strong> / ${skyStars.length} stars found`;
 }
 
-/* ----- Reveal: star → particles → logo → card ------------------------------- */
-const stage = document.querySelector("[data-stage]");
-const particles = createParticles(document.querySelector(".fx-canvas"));
-let current = null; // the reveal that is playing, if any
-let lastOrigin = null; // viewport point the next card unfolds from
-
-function stageGeometry(button) {
-  const skyRect = sky.getBoundingClientRect();
-  const r = button.getBoundingClientRect();
-  const size = Math.round(Math.min(220, skyRect.width * 0.34, skyRect.height * 0.42));
-  const from = { x: r.left + r.width / 2 - skyRect.left, y: r.top + r.height / 2 - skyRect.top };
-  const pad = size / 2 + 10;
-  const center = {
-    x: Math.min(skyRect.width - pad, Math.max(pad, from.x)),
-    y: Math.min(skyRect.height - pad, Math.max(pad, from.y)),
-  };
-  return { from, center, size };
+function setStatus(text) {
+  statusEl.textContent = text;
 }
 
-function showStage(star, { center, size }) {
-  const sources = star.logos || [star.logo];
-  stage.style.setProperty("--cx", `${center.x}px`);
-  stage.style.setProperty("--cy", `${center.y}px`);
-  stage.style.setProperty("--size", `${size}px`);
-  stage.dataset.count = sources.length;
-  stage.replaceChildren(
-    ...sources.map((src) => {
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = "";
-      img.className = "stage-logo";
-      return img;
-    })
-  );
-  stage.hidden = false;
-  stage.classList.remove("is-leaving");
-  void stage.offsetWidth;
-  stage.classList.add("is-shown");
+/* ----- Screens ---------------------------------------------------------------- */
+function showScreen(name) {
+  current?.skip();
+  state.chapter?.stop();
+  state.chapter = null;
+  state.screen = name;
+  Object.entries(screens).forEach(([key, screen]) => (screen.hidden = key !== name));
+  sky.dataset.view = name;
 }
 
-function hideStage() {
-  stage.classList.remove("is-shown", "is-transforming");
-  stage.classList.add("is-leaving");
+function openSky() {
+  showScreen("sky");
+  setCount(chapter1.found.size);
 }
 
-const wait = (ms, run) =>
-  new Promise((resolve) => {
-    const timer = setTimeout(resolve, ms);
-    run.onSkip.push(() => {
-      clearTimeout(timer);
-      resolve();
-    });
+function openMap() {
+  showScreen("map");
+  mapBtn.hidden = true;
+  renderMap(screens.map, {
+    stars: state.stars,
+    ready: READY,
+    tall: tallQuery.matches,
+    onPlay: playChapter,
   });
+  setStatus(`Chapter map · Galaxy explored: ${galaxyExplored(state.stars)}%`);
+  showCard({
+    icon: "🗺",
+    title: "Chapter map",
+    text: "Each planet is a short game that uses the 12 logos you collected. Finish a planet to open the next one; play it again to collect missing stars.",
+    actions: [{ label: "Back to the sky", onClick: openSky }],
+  });
+  screens.map.querySelector(".planet:not([aria-disabled])")?.focus({ preventScroll: true });
+}
 
-async function reveal(star, index) {
-  const run = newRun(); // finishes any reveal that is still playing
-  const geometry = stageGeometry(buttons[index]);
-  const skyBox = sky.getBoundingClientRect();
-  lastOrigin = { x: skyBox.left + geometry.center.x, y: skyBox.top + geometry.center.y };
-  sky.classList.add("is-revealing");
-
-  if (!reduceMotion.matches) {
-    buttons[index].classList.add("is-bursting");
-    try {
-      const logo = await loadLogo(star);
-      if (!run.skipped) {
-        const morph = particles.morph(logo, geometry.from, geometry.center, geometry.size);
-        run.onSkip.push(() => particles.clear());
-        await Promise.race([morph.formed, new Promise((r) => run.onSkip.push(r))]);
-        if (!run.skipped) {
-          showStage(star, geometry);
-          morph.fade();
-          await wait(150, run);
-        }
-        if (!run.skipped) {
-          await playTransform(stage, star, run);
-          await wait(120, run);
-        }
-      }
-    } catch {
-      /* a logo failed to load: go straight to the card */
-    }
-    buttons[index].classList.remove("is-bursting");
-  } else {
-    showStage(star, geometry);
-    await wait(500, run);
+async function playChapter(id) {
+  if (id === 1) {
+    chapter1.reset();
+    openSky();
+    showCard({ icon: "✨", title: "Light the Sky", text: "The sky is dark again. Tap a star to light it up." });
+    chapter1.focusFirst();
+    return;
   }
-
-  hideStage();
-  sky.classList.remove("is-revealing");
-  if (current === run) current = null;
-  discover(star);
+  const info = CHAPTERS.find((c) => c.id === id);
+  showScreen("chapter");
+  mapBtn.hidden = false;
+  setStatus(`Chapter ${id} · ${info.name}`);
+  const module = await import(`./chapters/${info.module}.js`);
+  state.chapter = module.start(screens.chapter, { ...api, chapter: info });
 }
 
-function reset() {
-  found.clear();
-  update();
-  hideFinale();
+/* Called by a chapter when it is finished */
+function finishChapter(id, stars) {
+  state.stars[id] = Math.max(state.stars[id] || 0, stars);
+  mapBtn.hidden = false;
+  const info = CHAPTERS.find((c) => c.id === id);
+  if (id !== 1) {
+    particles.burst(sky.clientWidth / 2, sky.clientHeight / 2);
+    showCard({
+      icon: info.icon,
+      title: `Chapter ${id} complete`,
+      text: `${starString(stars)}  You learned: ${info.learn.toLowerCase()}.${stars < 3 ? " Play again with fewer hints to earn all 3 stars." : ""}`,
+      actions: [
+        { label: "Back to the map", onClick: openMap, primary: true },
+        { label: "Play again", onClick: () => playChapter(id) },
+      ],
+    });
+  }
+  api.onChapterDone?.(id, stars);
+}
+
+/* ----- Shared tools handed to every chapter ------------------------------------ */
+const particles = sky ? createParticles(sky.querySelector(".fx-canvas")) : null;
+const api = {
+  sky,
+  particles,
+  showCard,
+  setStatus,
+  setCount,
+  newRun,
+  endRun,
+  wait,
+  tallQuery,
+  finish: finishChapter,
+  onComplete: () => finishChapter(1, 3),
+};
+
+let chapter1 = null;
+
+function resetAll() {
+  current?.skip();
+  state.stars = {};
+  chapter1.reset();
+  mapBtn.hidden = true;
+  openSky();
   showCard({ icon: "✨", title: "Find the stars", text: "The sky is dark again. Each star you light up shows one fact here." });
-  buttons[0].focus();
+  chapter1.focusFirst();
 }
 
-if (sky && list) {
-  totalEl.textContent = skyStars.length;
+if (sky) {
   // Earlier versions saved progress; clear it so old visitors start fresh too
   try {
     localStorage.removeItem("sky-found");
@@ -336,14 +257,15 @@ if (sky && list) {
     /* storage blocked: nothing to clear */
   }
   initSky(sky);
-  renderStars();
-  place();
-  update();
-  tallQuery.addEventListener("change", place);
-  new ResizeObserver(() => {
-    connections.redraw(found, pixelPoints());
-  }).observe(sky);
-  resetBtn.addEventListener("click", reset);
-  // Tapping the sky (not a star) while a reveal plays skips to the card
-  sky.addEventListener("click", () => current?.skip());
+  chapter1 = createLightTheSky(api);
+  openSky();
+
+  resetBtn.addEventListener("click", resetAll);
+  mapBtn.addEventListener("click", openMap);
+  document.querySelectorAll("[data-portal]").forEach((button) => button.addEventListener("click", openMap));
+  tallQuery.addEventListener("change", () => state.screen === "map" && openMap());
+  // Tapping the sky (not a button) while an animation plays skips it
+  sky.addEventListener("click", (event) => {
+    if (!event.target.closest("button")) current?.skip();
+  });
 }

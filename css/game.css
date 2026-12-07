@@ -1106,6 +1106,255 @@
   justify-self: start;
 }
 
+/* Screens, portal and chapter map ------------------------------------------- */
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.game-actions [hidden] {
+  display: none;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+.star-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.star-card-actions:empty {
+  display: none;
+}
+
+.star-card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.portal {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.6rem 1.1rem 0.6rem 0.7rem;
+  border: 1px solid rgba(255, 214, 120, 0.6);
+  border-radius: 999px;
+  background: rgba(20, 16, 60, 0.75);
+  color: var(--sky-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transform: translateX(-50%);
+  box-shadow: 0 0 24px rgba(255, 200, 100, 0.35);
+}
+
+.portal[hidden] {
+  display: none;
+}
+
+.portal:hover,
+.portal:focus-visible {
+  box-shadow: 0 0 36px rgba(255, 200, 100, 0.6);
+}
+
+.portal-ring {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ffd36e, #b48cff, #6ee7ff, #ffd36e);
+  -webkit-mask: radial-gradient(circle, transparent 42%, #000 46%);
+  mask: radial-gradient(circle, transparent 42%, #000 46%);
+  animation: portal-spin 3s linear infinite;
+}
+
+@keyframes portal-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.map-progress {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  z-index: 1;
+  display: grid;
+  gap: 0.35rem;
+  width: min(260px, 60%);
+}
+
+.map-progress p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.map-bar {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.map-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b48cff, #ffd36e);
+  transition: width 0.6s ease;
+}
+
+.map-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-path path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.6;
+  stroke-dasharray: 0.4 1.6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-planets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-planets li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+}
+
+.planet {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  min-width: 48px;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--sky-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.planet-orb {
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 8vw, 72px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  background: radial-gradient(circle at 35% 30%, #8c7bff, #3b2c8c 70%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25), 0 0 24px rgba(140, 123, 255, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.planet.is-done .planet-orb {
+  background: radial-gradient(circle at 35% 30%, #ffe39a, #c98a1c 70%);
+  box-shadow: 0 0 0 2px rgba(255, 230, 160, 0.7), 0 0 32px rgba(255, 200, 100, 0.7);
+}
+
+.planet.is-open .planet-orb {
+  animation: planet-pulse 2s ease-in-out infinite;
+}
+
+.planet.is-locked {
+  cursor: not-allowed;
+}
+
+.planet.is-locked .planet-orb {
+  background: radial-gradient(circle at 35% 30%, #4a4870, #1e1c3a 70%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+  filter: grayscale(1);
+}
+
+.planet:not(.is-locked):hover .planet-orb,
+.planet:focus-visible .planet-orb {
+  transform: scale(1.08);
+}
+
+.planet:focus-visible {
+  outline: 2px solid #ffd36e;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.planet-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.planet-stars {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.planet.is-wiggling {
+  animation: wiggle 0.4s ease;
+}
+
+@keyframes planet-pulse {
+  50% {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4), 0 0 40px rgba(180, 140, 255, 0.9);
+  }
+}
+
+@keyframes wiggle {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.sky[data-view="map"] .moon,
+.sky[data-view="chapter"] .moon {
+  opacity: 0.5;
+}
+
+@media (max-width: 640px) {
+  .planet-name {
+    font-size: 0.78rem;
+  }
+}
+
 /* Responsive ----------------------------------------------------------------- */
 @media (max-width: 900px) {
   .game-layout {
@@ -1122,6 +1371,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .star-core,
+  .portal-ring,
+  .planet.is-open .planet-orb,
+  .planet.is-wiggling,
   .viz-orbit-ring,
   .viz-orbit-chip span,
   .constellation line.is-drawing {

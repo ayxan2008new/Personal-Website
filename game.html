@@ -79,22 +79,38 @@
       </p>
     </section>
 
-    <section class="container game" aria-labelledby="game-count">
+    <section class="container game" aria-labelledby="game-status">
       <div class="game-bar">
-        <p id="game-count" class="game-count" aria-live="polite">
+        <p id="game-status" class="game-count" aria-live="polite" data-status>
           <strong data-count>0</strong> / <span data-total>12</span> stars found
         </p>
-        <button class="btn btn-ghost btn-sm" type="button" data-reset>Start over</button>
+        <div class="game-actions">
+          <button class="btn btn-ghost btn-sm" type="button" data-open-map hidden><span aria-hidden="true">🗺</span> Chapter map</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-reset>Start over</button>
+        </div>
       </div>
 
       <div class="game-layout">
         <div class="sky" data-sky>
           <canvas class="sky-canvas" aria-hidden="true"></canvas>
           <div class="moon" aria-hidden="true"></div>
-          <svg class="constellation" aria-hidden="true" focusable="false"></svg>
-          <ul class="star-list" data-stars aria-label="Stars"></ul>
-          <div class="reveal-stage" data-stage aria-hidden="true" hidden></div>
-          <div class="finale-layer" data-finale-layer aria-hidden="true" hidden></div>
+
+          <!-- Chapter 1: Light the Sky -->
+          <div class="screen screen-sky" data-screen="sky">
+            <svg class="constellation" aria-hidden="true" focusable="false"></svg>
+            <ul class="star-list" data-stars aria-label="Stars"></ul>
+            <div class="reveal-stage" data-stage aria-hidden="true" hidden></div>
+            <div class="finale-layer" data-finale-layer aria-hidden="true" hidden></div>
+            <button class="portal" type="button" data-portal hidden>
+              <span class="portal-ring" aria-hidden="true"></span>
+              <span class="portal-text">The journey continues <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+
+          <!-- Chapter map and chapters 2 to 5 -->
+          <div class="screen screen-map" data-screen="map" hidden></div>
+          <div class="screen screen-chapter" data-screen="chapter" hidden></div>
+
           <canvas class="fx-canvas" aria-hidden="true"></canvas>
           <noscript>
             <p class="sky-noscript">This game needs JavaScript. The same facts are on the <a href="about.html">About page</a>.</p>
@@ -110,11 +126,15 @@
           <p class="star-card-text" data-card-text>Each star you light up shows one fact here. Use the mouse, a finger, or Tab and Enter.</p>
           <ul class="star-card-links" data-card-links></ul>
           <p class="star-card-left" data-card-left></p>
+          <div class="star-card-actions" data-card-actions></div>
 
           <div class="star-card-finale" data-finale hidden>
             <p class="finale-title">Chapter 1 complete</p>
             <p>The full version of everything you just read is on my resume.</p>
-            <a class="btn btn-primary" href="about.html">See my resume <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <div class="star-card-buttons">
+              <button class="btn btn-primary" type="button" data-portal>The journey continues <span class="btn-arrow" aria-hidden="true">→</span></button>
+              <a class="btn btn-ghost" href="about.html">See my resume</a>
+            </div>
           </div>
         </aside>
       </div>
