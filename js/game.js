@@ -1,13 +1,12 @@
 /* ==========================================================================
    game.js: "Aykhan's Sky" (game.html)
    Twelve star buttons in a night sky. Each one lights up when clicked
-   (or focused with Tab and pressed with Enter / Space). Progress is kept
-   in localStorage. No timers, no losing, no points.
+   (or focused with Tab and pressed with Enter / Space). Every page load
+   starts a new game. No timers, no losing, no points.
    ========================================================================== */
 
 import { skyStars } from "./data/resume-data.js";
 
-const STORAGE_KEY = "sky-found";
 
 /* Star positions in % of the sky. The twelve points are the corners of two
    flat-topped letter A's, so the finished constellation spells "AA".
@@ -42,25 +41,8 @@ const A_EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 4]];
 const SVG_NS = "http://www.w3.org/2000/svg";
 const tallQuery = window.matchMedia("(max-width: 640px)");
 
-const found = new Set(load());
+const found = new Set();
 const buttons = [];
-
-function load() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(saved) ? saved.filter((id) => skyStars.some((s) => s.id === id)) : [];
-  } catch {
-    return [];
-  }
-}
-
-function save() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...found]));
-  } catch {
-    /* private mode: progress just isn't kept */
-  }
-}
 
 function label(star, index) {
   return found.has(star.id)
@@ -169,7 +151,6 @@ function showCard(icon, title, text) {
 function discover(star) {
   const wasComplete = isComplete();
   found.add(star.id);
-  save();
   update();
 
   const left = skyStars.length - found.size;
@@ -181,7 +162,6 @@ function discover(star) {
 
 function reset() {
   found.clear();
-  save();
   update();
   hideFinale();
   showCard("✨", "Find the stars", "The sky is dark again. Each star you light up shows one fact here.");
@@ -225,14 +205,16 @@ function shootingStars() {
 
 if (sky && list) {
   totalEl.textContent = skyStars.length;
+  // Earlier versions saved progress; clear it so old visitors start fresh too
+  try {
+    localStorage.removeItem("sky-found");
+  } catch {
+    /* storage blocked: nothing to clear */
+  }
   makeDust();
   renderStars();
   place();
   update();
-  if (isComplete()) {
-    showFinale(false);
-    showCard("🌌", "The sky is complete", "You found every star on an earlier visit. Click any star to read it again, or start over.");
-  }
   tallQuery.addEventListener("change", place);
   new ResizeObserver(() => {
     if (isComplete()) drawLines(false);
