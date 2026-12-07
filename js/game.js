@@ -33,7 +33,13 @@ const card = document.querySelector("[data-card]");
 const cardIcon = document.querySelector("[data-card-icon]");
 const cardTitle = document.querySelector("[data-card-title]");
 const cardText = document.querySelector("[data-card-text]");
+const finale = document.querySelector("[data-finale]");
+const lines = document.querySelector(".constellation");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* Lines of one letter A, as pairs of point indexes (0 to 5) */
+const A_EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 4]];
+const SVG_NS = "http://www.w3.org/2000/svg";
 const tallQuery = window.matchMedia("(max-width: 640px)");
 
 const found = new Set(load());
@@ -78,13 +84,61 @@ function renderStars() {
   });
 }
 
+function currentPoints() {
+  return LAYOUTS[tallQuery.matches ? "tall" : "wide"];
+}
+
 function place() {
-  const points = LAYOUTS[tallQuery.matches ? "tall" : "wide"];
+  const points = currentPoints();
   buttons.forEach((button, index) => {
     const [x, y] = points[index];
     button.style.setProperty("--x", `${x}%`);
     button.style.setProperty("--y", `${y}%`);
   });
+  if (isComplete()) drawLines(false);
+}
+
+function isComplete() {
+  return found.size === skyStars.length;
+}
+
+/* Draw the "AA" constellation. The SVG uses the sky's pixel size so the
+   lines keep an even width, and pathLength="1" makes the draw-in easy. */
+function drawLines(animate) {
+  const { width, height } = sky.getBoundingClientRect();
+  const points = currentPoints().map(([x, y]) => [(x / 100) * width, (y / 100) * height]);
+  lines.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  lines.replaceChildren();
+
+  [0, 6].forEach((offset, letter) => {
+    A_EDGES.forEach(([from, to], i) => {
+      const line = document.createElementNS(SVG_NS, "line");
+      const [x1, y1] = points[offset + from];
+      const [x2, y2] = points[offset + to];
+      line.setAttribute("x1", x1);
+      line.setAttribute("y1", y1);
+      line.setAttribute("x2", x2);
+      line.setAttribute("y2", y2);
+      line.setAttribute("pathLength", "1");
+      if (animate && !reduceMotion.matches) {
+        line.classList.add("is-drawing");
+        line.style.animationDelay = `${(letter * A_EDGES.length + i) * 0.12}s`;
+      }
+      lines.append(line);
+    });
+  });
+}
+
+function showFinale(animate) {
+  sky.classList.add("is-complete");
+  drawLines(animate);
+  finale.hidden = false;
+}
+
+function hideFinale() {
+  sky.classList.remove("is-complete");
+  lines.replaceChildren();
+  finale.hidden = true;
 }
 
 function update() {
@@ -113,6 +167,7 @@ function showCard(icon, title, text) {
 }
 
 function discover(star) {
+  const wasComplete = isComplete();
   found.add(star.id);
   save();
   update();
@@ -120,12 +175,15 @@ function discover(star) {
   const left = skyStars.length - found.size;
   const hint = left === 0 ? "" : ` ${left} more to find.`;
   showCard(star.icon, star.title, star.text + hint);
+
+  if (isComplete() && !wasComplete) showFinale(true);
 }
 
 function reset() {
   found.clear();
   save();
   update();
+  hideFinale();
   showCard("✨", "Find the stars", "The sky is dark again. Each star you light up shows one fact here.");
   buttons[0].focus();
 }
@@ -152,6 +210,13 @@ if (sky && list) {
   renderStars();
   place();
   update();
+  if (isComplete()) {
+    showFinale(false);
+    showCard("🌌", "The sky is complete", "You found every star on an earlier visit. Click any star to read it again, or start over.");
+  }
   tallQuery.addEventListener("change", place);
+  new ResizeObserver(() => {
+    if (isComplete()) drawLines(false);
+  }).observe(sky);
   resetBtn.addEventListener("click", reset);
 }
