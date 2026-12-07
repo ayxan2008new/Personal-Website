@@ -37,7 +37,7 @@ function renderBackground(target) {
 
   if (withoutEvidence.length) {
     const also = el("div", "skill-also");
-    also.append(el("p", "skill-group-label", "Also"), chipList(withoutEvidence.map((s) => s.name)));
+    also.append(el("p", "skill-group-label", "Also familiar with"), chipList(withoutEvidence.map((s) => s.name)));
     target.append(also);
   }
 
