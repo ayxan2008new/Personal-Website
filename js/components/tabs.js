@@ -26,6 +26,9 @@ export function initTabs(root = document) {
       }
 
       if (moveFocus) tabs[index].focus();
+
+      // Let other components react (e.g. the logic gate demo)
+      tablist.dispatchEvent(new CustomEvent("tabchange", { detail: { index, tab: tabs[index] } }));
     }
 
     tabs.forEach((tab, i) => {

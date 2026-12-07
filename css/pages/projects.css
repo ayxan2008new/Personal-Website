@@ -313,6 +313,151 @@ code {
   border-left-color: var(--accent-ink);
 }
 
+/* Logic gates: truth tables and the interactive demo ---------------------- */
+.gates .tabs {
+  margin: var(--space-4) 0 var(--space-4);
+}
+
+.gate-board {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.gate-inputs {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.gate-input {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  min-width: 96px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.gate-input:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.gate-input[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.gate-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gate-input-label,
+.gate-output-label {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.gate-bit {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.gate-arrow {
+  font-size: var(--text-xl);
+  color: var(--muted);
+}
+
+.gate-output {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.gate-output-label .gate-bit {
+  margin-left: var(--space-1);
+}
+
+.led {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  border: 2px solid var(--border-strong);
+  transition: background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.led.is-on {
+  background: #ff3b30;
+  border-color: #c4281f;
+  box-shadow: 0 0 18px 4px rgba(255, 59, 48, 0.55);
+}
+
+.truth-table {
+  width: 100%;
+  max-width: 360px;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+.truth-table caption {
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  padding-bottom: var(--space-2);
+}
+
+.truth-table th,
+.truth-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.truth-table th {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.truth-table th:last-child,
+.truth-table td:last-child {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.truth-table tr.is-active td {
+  background: var(--accent-soft);
+}
+
+.gate-note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led,
+  .gate-input {
+    transition: none;
+  }
+}
+
 /* Responsive ------------------------------------------------------------- */
 @media (max-width: 900px) {
   .case-grid {
