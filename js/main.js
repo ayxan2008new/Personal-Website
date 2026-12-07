@@ -126,6 +126,14 @@ function initYear() {
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();
   });
+
+  // "Last updated": GitHub Pages sends a Last-Modified header for each page
+  const updated = new Date(document.lastModified);
+  if (Number.isNaN(updated.getTime())) return;
+  document.querySelectorAll("[data-updated]").forEach((el) => {
+    el.dateTime = updated.toISOString().slice(0, 10);
+    el.textContent = updated.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  });
 }
 
 initTheme();
