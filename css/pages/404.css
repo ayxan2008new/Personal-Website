@@ -1,0 +1,115 @@
+/* ==========================================================================
+   pages/404.css: "page not found" with a broken AND gate
+   ========================================================================== */
+
+.error-page {
+  display: grid;
+  align-items: center;
+  min-height: calc(100vh - var(--header-h) - 12rem);
+  padding-block: var(--space-8);
+}
+
+.error-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.error-gate {
+  margin: 0;
+}
+
+.error-gate svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.error-gate .wire,
+.error-gate .wire path {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.error-gate .wire.on path {
+  stroke: var(--accent);
+}
+
+.error-gate .gate-body {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.error-gate .gate-name,
+.error-gate .bit {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+.error-gate .bit {
+  text-anchor: start;
+  font-size: 20px;
+}
+
+.error-gate .bit.on {
+  fill: var(--accent);
+}
+
+.error-gate .spark path {
+  fill: none;
+  stroke: var(--bronze);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  animation: spark 1.6s steps(2) infinite;
+}
+
+.error-gate .led-off {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+  stroke-width: 3;
+}
+
+@keyframes spark {
+  50% { opacity: 0; }
+}
+
+.error-title {
+  font-size: var(--text-3xl);
+  letter-spacing: -0.03em;
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.error-title em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 860px) {
+  .error-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .error-gate {
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-gate .spark path {
+    animation: none;
+  }
+}
